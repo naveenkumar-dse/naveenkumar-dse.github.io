@@ -276,3 +276,4 @@ footer {
 
 .content h3.yr { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--navy); margin: 22px 0 2px; }
 .content h3.yr + .updates { margin-top: 2px; }
+.plain .sub { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 2px; }
