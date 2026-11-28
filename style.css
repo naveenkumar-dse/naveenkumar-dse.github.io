@@ -279,8 +279,6 @@ footer {
 .plain .sub { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* Numbered entries within each section (Research, Policy & Media) */
-.content h2 { counter-reset: item; }
-.content .entry { counter-increment: item; }
-.content .entry .title::before { content: counter(item) ". "; color: var(--navy); font-weight: 600; }
+.content .entry .title[data-n]::before { content: attr(data-n) ". "; color: var(--navy); font-weight: 600; }
 .updates.numbered { list-style: decimal; padding-left: 22px; }
 .updates.numbered li::marker { color: var(--navy); font-family: var(--sans); font-size: 14px; font-weight: 600; }
