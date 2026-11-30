@@ -405,3 +405,24 @@ body { font-size: 16px; line-height: 1.55; }
 .page { max-width: 1200px; }
 .content { max-width: none; }
 @media (max-width: 860px) { .content h1 { font-size: 20px; } }
+
+/* ===== Extra-compact pass (final; photo size unchanged) ===== */
+body { line-height: 1.5; }
+.masthead-inner { padding: 9px 28px; }
+.page { padding: 22px 28px 12px; gap: 36px; }
+.sidebar .bio-line { margin: 0 0 8px; line-height: 1.4; }
+.sidebar li { padding: 1px 0; gap: 6px; }
+.sidebar li svg { width: 13px; height: 13px; }
+.content h1 { margin: 0 0 6px; }
+.content h2 { margin: 16px 0 2px; padding-bottom: 5px; }
+.content p { margin: 0 0 8px; }
+.entry { padding: 7px 0; }
+.entry .meta { margin-top: 1px; line-height: 1.6; }
+.plain li { padding: 5px 0; }
+.updates li:has(.date) { padding: 3px 0; }
+.yrrow { padding: 4px 0; }
+footer { margin-top: 24px; padding: 12px 28px; }
+@media (max-width: 860px) {
+  .page { padding: 14px 16px; gap: 14px; }
+  .sidebar ul { display: flex; flex-wrap: wrap; gap: 0 14px; }
+}
