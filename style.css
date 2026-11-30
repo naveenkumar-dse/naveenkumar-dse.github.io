@@ -16,7 +16,7 @@
   --rule-strong: #d5dbe3;
   --soft: #f5f7fa;
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }
@@ -291,3 +291,42 @@ a, .masthead nav a, .sidebar li a { transition: color 0.15s ease, box-shadow 0.1
 .entry .panel .copy { font-family: var(--sans); font-size: 12px; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 4px; padding: 5px 12px; cursor: pointer; margin-bottom: 4px; }
 .entry .panel .copy:hover { background: var(--navy-2); }
 .entry .meta > * + *::before { display: inline-block; text-decoration: none; }
+
+
+/* ===== Even type scale and refined palette (final overrides) =====
+   Sizes used everywhere: 32 (page title), 18 (paper titles, names), 16.5 (all reading text),
+   14.5 (links rows, menus, dates, small print), 12.5 (section labels).                      */
+:root {
+  --navy: #13294b;
+  --navy-2: #1d3a66;
+  --heading: #111c2e;
+  --text: #2b3240;
+  --muted: #5f6b7a;
+  --link: #1f4f86;
+  --link-hover: #13294b;
+  --accent: #a9864a;
+  --rule: #e8ebef;
+  --rule-strong: #d6dbe2;
+  --soft: #f5f7fa;
+}
+body { font-family: var(--sans); font-size: 16.5px; line-height: 1.65; }
+.content p, .updates li, .plain li, .entry .authors, .entry .venue, .content li { font-size: 16.5px; }
+.content h1 { font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.content h2 { font-size: 12.5px; letter-spacing: 0.12em; }
+.content h3.yr { font-size: 14.5px; }
+.site-title, .sidebar h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+.masthead nav a { font-size: 14.5px; font-weight: 600; }
+.sidebar { font-size: 14.5px; }
+.sidebar .bio-line { font-size: 14.5px; }
+.entry .title { font-family: var(--serif); font-size: 18px; line-height: 1.4; font-weight: 600; }
+.entry .authors { margin-top: 4px; }
+.entry .venue { margin-top: 0; }
+.entry .meta, .entry .tog, .entry .ment, .entry .note, .entry .year,
+.updates .date, .plain .when, .plain .sub, .entry.dated > .year { font-size: 14.5px; }
+.entry .panel p { font-family: var(--sans); font-size: 16px; }
+.entry .panel.cite pre { font-size: 13px; }
+footer { font-size: 14px; }
+@media (max-width: 860px) {
+  body, .content p, .updates li, .plain li, .entry .authors, .entry .venue { font-size: 16px; }
+  .content h1 { font-size: 28px; }
+}
