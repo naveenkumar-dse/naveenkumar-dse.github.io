@@ -366,3 +366,12 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .entry .authors .sep::before { content: "\00B7"; color: var(--muted); margin: 0 8px; font-style: normal; }
 .entry .meta { margin-top: 2px; }
 @media (max-width: 860px) { .entry.dated { grid-template-columns: 1fr; } }
+
+/* Title, authors and journal flow as one line */
+.entry .title .byline { font-family: var(--sans); font-size: 16px; font-weight: 400; color: var(--text); }
+.entry .title .byline::before { content: "\00B7"; color: var(--muted); margin: 0 8px; }
+.entry .title .byline a { color: var(--link); }
+.entry .title .byline strong { font-weight: 600; }
+.entry .title .byline .sep::before { content: "\00B7"; color: var(--muted); margin: 0 8px; }
+.entry .title .byline .venue { font-style: italic; }
+.entry .title .byline .venue em { font-style: italic; font-weight: 600; color: var(--heading); }
