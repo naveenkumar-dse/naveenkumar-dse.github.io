@@ -357,3 +357,12 @@ footer { margin-top: 32px; padding: 16px 28px; }
 }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 .page { flex: 1 0 auto; width: 100%; }
+
+/* Compact Research entries */
+.entry.dated { grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; }
+.entry { padding: 9px 0; }
+.entry .title { font-size: 17.5px; line-height: 1.35; }
+.entry .authors .venue { font-style: italic; }
+.entry .authors .sep::before { content: "\00B7"; color: var(--muted); margin: 0 8px; font-style: normal; }
+.entry .meta { margin-top: 2px; }
+@media (max-width: 860px) { .entry.dated { grid-template-columns: 1fr; } }
