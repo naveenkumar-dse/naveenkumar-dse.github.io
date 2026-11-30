@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* Academic site: top menu, left author sidebar, content on the right.
    Type: Source Serif 4 (text, headings) + Inter (menus, labels, metadata). */
 
@@ -155,7 +156,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; text-underline-o
 .entry .venue { font-style: italic; margin-top: 1px; font-size: 16.5px; color: var(--text); }
 .entry .note { font-family: var(--sans); font-size: 13px; color: #8a6a22; margin-top: 5px; }
 .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-family: var(--sans); font-size: 13.5px; }
-.entry .links a + a::before { content: "·"; color: var(--muted); margin: 0 8px; }
+.entry .links a + a::before { content: "\00B7"; color: var(--muted); margin: 0 8px; }
 .entry .mentions { margin-top: 6px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
 .entry .mentions span { font-weight: 600; color: var(--text); }
 
@@ -163,7 +164,7 @@ details { font-family: var(--sans); font-size: 13.5px; }
 details summary { cursor: pointer; color: var(--link); font-weight: 500; list-style: none; display: inline; }
 details summary::-webkit-details-marker { display: none; }
 details summary::before { content: "+ "; }
-details[open] summary::before { content: "− "; }
+details[open] summary::before { content: "\2013  "; }
 details summary:hover { color: var(--link-hover); }
 details p {
   font-family: var(--serif);
@@ -275,3 +276,18 @@ a, .masthead nav a, .sidebar li a { transition: color 0.15s ease, box-shadow 0.1
 .avatar:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 24px rgba(14,42,71,0.15); }
 ::selection { background: #e9dcc0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* One-line paper row: links, Abstract, Cite, mentions */
+.entry .meta { display: block; line-height: 1.9; }
+.entry .meta > * { display: inline; }
+.entry .meta > * + *::before { content: "\00B7"; color: var(--muted); margin: 0 9px; font-weight: 400; }
+.entry .tog { font: inherit; font-family: var(--sans); font-size: 13.5px; font-weight: 500; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
+.entry .tog.open { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.entry .tog:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 2px; }
+.entry .ment { font-size: 13px; color: var(--muted); }
+.entry .ment b { font-weight: 600; color: var(--text); }
+.entry .panel p { font-family: var(--serif); font-size: 16px; line-height: 1.6; margin: 10px 0 4px; padding: 12px 16px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; animation: reveal 0.22s ease-out; }
+.entry .panel.cite pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; color: var(--text); background: var(--soft); border-left: 3px solid var(--navy); border-radius: 0 4px 4px 0; padding: 12px 14px; margin: 10px 0 6px; overflow-x: auto; white-space: pre; animation: reveal 0.22s ease-out; }
+.entry .panel .copy { font-family: var(--sans); font-size: 12px; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 4px; padding: 5px 12px; cursor: pointer; margin-bottom: 4px; }
+.entry .panel .copy:hover { background: var(--navy-2); }
+.entry .meta > * + *::before { display: inline-block; text-decoration: none; }
