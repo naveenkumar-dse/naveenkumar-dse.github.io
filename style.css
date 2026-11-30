@@ -330,3 +330,30 @@ footer { font-size: 14px; }
   body, .content p, .updates li, .plain li, .entry .authors, .entry .venue { font-size: 16px; }
   .content h1 { font-size: 28px; }
 }
+
+/* ===== Compact spacing (final overrides) ===== */
+body { line-height: 1.55; }
+.masthead-inner { padding: 11px 28px; }
+.page { padding: 28px 28px 16px; gap: 40px; grid-template-columns: 210px 1fr; }
+.avatar { width: 180px; margin-bottom: 12px; }
+.sidebar .bio-line { margin: 2px 0 10px; }
+.sidebar li { padding: 2px 0; }
+.content { max-width: 780px; }
+.content h1 { margin: 0 0 14px; }
+.content h2 { margin: 28px 0 4px; padding-bottom: 6px; }
+.content p { margin: 0 0 12px; }
+.entry { padding: 12px 0; }
+.entry .authors { margin-top: 2px; }
+.entry .meta { margin-top: 4px; line-height: 1.7; }
+.entry .panel p, .entry .panel.cite pre { margin: 8px 0 4px; }
+.updates li:has(.date) { padding: 4px 0; }
+.plain li { padding: 8px 0; }
+.content h3.yr { margin: 14px 0 0; }
+.updates li { padding: 2px 0; }
+footer { margin-top: 32px; padding: 16px 28px; }
+@media (max-width: 860px) {
+  .page { padding: 18px 16px; gap: 20px; grid-template-columns: 1fr; }
+  .avatar { width: 96px; }
+}
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.page { flex: 1 0 auto; width: 100%; }
