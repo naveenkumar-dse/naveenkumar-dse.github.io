@@ -387,10 +387,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .updates.numbered li { padding: 2px 0; }
 @media (max-width: 860px) { .yrrow { grid-template-columns: 1fr; } }
 
-/* ===== Type scale: four sizes only (final) =====
-   22 page titles and name   16 all text (paper titles in bold)   14 links, menus, dates, sidebar   12 labels */
+/* ===== Type scale: THREE sizes only (final) =====
+   20 page titles and name   16 all text (paper titles in bold)   13 links, menus, dates, sidebar, labels */
 body { font-size: 16px; line-height: 1.55; }
-.content h1, .site-title, .sidebar h3 { font-size: 22px; }
+.content h1, .site-title, .sidebar h3 { font-size: 20px; }
 .content h1 { margin: 0 0 10px; }
 .entry .title { font-size: 16px; font-weight: 600; }
 .content p, .content li, .updates li, .plain li, .plain li > span:first-child, .yrrow,
@@ -398,10 +398,10 @@ body { font-size: 16px; line-height: 1.55; }
 .entry .authors, .entry .venue, .entry .panel p, details p { font-size: 16px; }
 .masthead nav a, .sidebar, .sidebar .bio-line, .sidebar li, .entry .meta, .entry .meta a, .entry .tog,
 .entry .ment, .entry .ment b, .entry .note, .entry.dated > .year, .yrrow .when, .updates .date,
-.plain .when, .plain .sub, .content h3.yr, footer, .entry .panel.cite pre { font-size: 14px; }
-.content h2, .entry .panel .copy { font-size: 12px; }
+.plain .when, .plain .sub, .content h3.yr, footer, .entry .panel.cite pre,
+.content h2, .entry .panel .copy { font-size: 13px; }
 .content h2 { margin: 22px 0 4px; }
 /* use the full width beside the sidebar */
 .page { max-width: 1200px; }
 .content { max-width: none; }
-@media (max-width: 860px) { .content h1 { font-size: 22px; } }
+@media (max-width: 860px) { .content h1 { font-size: 20px; } }
