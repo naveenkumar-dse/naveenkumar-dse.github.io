@@ -1,6 +1,12 @@
 @charset "UTF-8";
 /* Academic site: top menu, left author sidebar, content on the right.
-   Type: Source Serif 4 (text, headings) + Inter (menus, labels, metadata). */
+   Type: Latin Modern Roman and Latin Modern Sans. */
+
+@font-face{font-family:"Latin Modern Roman";src:url("./fonts/lmroman12-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url("./fonts/lmroman12-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url("./fonts/lmroman12-italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Latin Modern Sans";src:url("./fonts/lmsans10-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Sans";src:url("./fonts/lmsans10-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 
 :root {
   --bg: #ffffff;
@@ -15,8 +21,8 @@
   --rule: #e9ecf0;
   --rule-strong: #d5dbe3;
   --soft: #f5f7fa;
-  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Latin Modern Roman", Georgia, serif;
+  --sans: "Latin Modern Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }
