@@ -432,3 +432,53 @@ footer { margin-top: 24px; padding: 12px 28px; }
   .page { padding: 14px 16px; gap: 14px; }
   .sidebar ul { display: flex; flex-wrap: wrap; gap: 0 14px; }
 }
+
+/* Doctoral alumni project on the homepage */
+.alumni-project {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: start;
+  margin-top: 22px;
+  padding: 17px 20px 16px;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--soft);
+  scroll-margin-top: 9rem;
+}
+.alumni-icon {
+  grid-row: span 2;
+  width: 38px;
+  padding: 6px;
+  color: white;
+  background: var(--navy);
+  border-radius: 50%;
+}
+.alumni-project h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 700 18px/1.3 var(--serif);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.alumni-project h2::after { content: none; }
+.alumni-project h2 a {
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.alumni-project h2 svg { flex-shrink: 0; }
+.alumni-project p { margin: 0; text-wrap: pretty; }
+.alumni-project p a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 320px) {
+  .alumni-project p a[href*="#"] { white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .alumni-project { grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; padding: 14px; }
+  .alumni-icon { width: 30px; grid-row: auto; padding: 5px; }
+  .alumni-project p { grid-column: 1 / -1; }
+}
