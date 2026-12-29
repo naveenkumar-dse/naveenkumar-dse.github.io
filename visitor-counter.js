@@ -9,27 +9,35 @@
 
   const counter = document.createElement('div');
   counter.dataset.visitorCount = site;
-  counter.style.cssText = 'width:100%;margin-top:.3rem;font-size:.875rem;line-height:1.6;font-variant-numeric:tabular-nums';
-  const summary = document.querySelector('[data-visit-summary]');
+  counter.style.cssText = 'width:100%;margin-top:.25rem;font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums';
   const link = document.createElement('a');
   link.href = service + '/?site=' + site;
   link.referrerPolicy = 'no-referrer';
-  link.style.cssText = 'color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:.18em;white-space:nowrap';
-  link.title = 'One visit per IP address each day, from midnight IST.';
-  link.textContent = 'Daily visits';
+  link.style.cssText = 'display:inline-flex;align-items:center;gap:.42rem;min-height:1.65rem;color:inherit;font-weight:inherit;text-decoration:none;max-width:100%';
+  link.title = 'View daily visits. Each IP address counts once a day, from midnight IST.';
+  link.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="14" r="8.25"/><path d="M9.5 2h5M12 2v3.5M18 8l2-2M12 14l3-4"/></svg>';
+  const label = document.createElement('span');
+  label.textContent = 'Daily visits';
+  link.append(label);
   counter.append(link);
   footer.append(counter);
 
   const number = new Intl.NumberFormat('en-IN');
   const dayLength = 86400000;
   const indiaTime = () => Date.now() + 330 * 60000;
-  let midnight;
+  const currentDay = () => Math.floor(indiaTime() / dayLength);
   let lastVisitDay;
+  let lastAttempt = 0;
+  let lastRead = 0;
   let pending = false;
+  let inView = false;
+  let refresh;
+  let midnight;
+
   async function read(method) {
     const response = await fetch(service + '/counts/' + site, {
       method, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
-      signal: window.AbortSignal?.timeout?.(8000)
+      keepalive: method === 'POST', signal: window.AbortSignal?.timeout?.(8000)
     });
     if (!response.ok) throw new Error();
     const { today, total } = await response.json();
@@ -38,49 +46,57 @@
     }
     return { today, total };
   }
-  async function update(record = true) {
+
+  // A visible footer can get more recent totals without creating a visit.
+  function scheduleRead() {
+    clearTimeout(refresh);
+    if (!inView || document.visibilityState !== 'visible' || pending) return;
+    const delay = Math.max(0, lastRead + 60000 - Date.now());
+    refresh = setTimeout(() => update(false), delay);
+  }
+
+  async function update(record) {
     if (document.visibilityState !== 'visible' || pending) return;
     pending = true;
-    const startDay = Math.floor(indiaTime() / dayLength);
+    const startDay = currentDay();
     try {
       let counts;
       if (record) {
+        lastAttempt = Date.now();
         try {
           counts = await read('POST');
           lastVisitDay = startDay;
         } catch {
-          // The service may still be able to return its saved totals.
+          // A read-only request may still return the saved totals.
         }
       }
       const { today, total } = counts || await read('GET');
-      const daily = document.createElement('span');
-      const cumulative = document.createElement('span');
-      daily.style.whiteSpace = cumulative.style.whiteSpace = 'nowrap';
-      daily.textContent = 'Visitors today ' + number.format(today);
-      cumulative.textContent = 'Total visits ' + number.format(total);
-      counter.replaceChildren(daily, ' · ', cumulative, ' · ', link);
-      if (summary) {
-        summary.textContent = 'Today ' + number.format(today) + ' · Total ' + number.format(total);
-        summary.hidden = false;
-      }
+      label.textContent = 'Visitors today ' + number.format(today) + ' · Total visits ' + number.format(total);
     } catch {
-      counter.replaceChildren(link);
-      if (summary) summary.hidden = true;
+      label.textContent = 'Daily visits';
     } finally {
+      lastRead = Date.now();
       pending = false;
-      // Refresh an open tab at midnight without counting an unattended tab as a new visit.
+      scheduleRead();
       clearTimeout(midnight);
       midnight = setTimeout(() => update(false), Math.max(1000, (startDay + 1) * dayLength - indiaTime() + 1000));
     }
   }
 
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      scheduleRead();
+    }).observe(counter);
+  }
   function onReturn() {
-    update(lastVisitDay !== Math.floor(indiaTime() / dayLength));
+    scheduleRead();
+    update(lastVisitDay !== currentDay());
   }
   document.addEventListener('visibilitychange', onReturn);
   window.addEventListener('pageshow', event => { if (event.persisted) onReturn(); });
   window.addEventListener('hashchange', () => {
-    if (lastVisitDay !== undefined && lastVisitDay !== Math.floor(indiaTime() / dayLength)) update();
+    if (lastVisitDay !== currentDay() && Date.now() - lastAttempt >= 30000) update(true);
   });
-  update();
+  update(true);
 })();
