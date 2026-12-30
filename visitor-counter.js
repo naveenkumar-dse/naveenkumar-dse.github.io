@@ -41,7 +41,7 @@
   const counter = document.createElement('div');
   counter.dataset.visitorCount = site;
   const link = document.createElement('a');
-  link.href = service + '/?site=' + site;
+  link.href = '/visits/#' + site;
   link.referrerPolicy = 'no-referrer';
   link.title = 'View daily visits. Daily counts reset at midnight IST.';
   link.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="14" r="8.25"/><path d="M9.5 2h5M12 2v3.5M18 8l2-2M12 14l3-4"/></svg>';
