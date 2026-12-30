@@ -43,7 +43,7 @@
   const link = document.createElement('a');
   link.href = service + '/?site=' + site;
   link.referrerPolicy = 'no-referrer';
-  link.title = 'View daily visits. Each IP address counts once a day, from midnight IST.';
+  link.title = 'View daily visits. Daily counts reset at midnight IST.';
   link.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="14" r="8.25"/><path d="M9.5 2h5M12 2v3.5M18 8l2-2M12 14l3-4"/></svg>';
   const label = document.createElement('span');
   label.className = 'vc-values';
@@ -111,30 +111,80 @@
     }
     return { part, show };
   }
-  const daily = display('Visitors today');
+  const daily = display('Visits today');
   const cumulative = display('Total visits');
+  function excluded() {
+    try { return localStorage.getItem('nk-exclude-visits') === 'yes'; }
+    catch { return false; }
+  }
   const dayLength = 86400000;
   const indiaTime = () => Date.now() + 330 * 60000;
   const currentDay = () => Math.floor(indiaTime() / dayLength);
+  const idleLimit = 30 * 60000;
+  let lastActivity = 0;
   let lastVisitDay;
-  let lastAttempt = 0;
+  let recordedDay;
+  let recordedCode;
+  let queuedVisit = false;
+  let touchTimer;
   let lastRead = 0;
   let pending = false;
   let inView = false;
   let refresh;
   let midnight;
 
-  async function read(method) {
+  // A read/write transaction serialises simultaneous visits in different tabs.
+  // The two websites share an origin, so each has its own record.
+  function sessionCode(day, at) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('nk-daily-visits', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('codes');
+      open.onblocked = open.onerror = () => reject(new Error('Storage unavailable'));
+      open.onsuccess = () => {
+        const db = open.result;
+        try {
+          const tx = db.transaction('codes', 'readwrite');
+          const codes = tx.objectStore('codes');
+          const lookup = codes.get(site);
+          let code;
+          lookup.onsuccess = () => {
+            const stored = lookup.result;
+            // A delayed response just before midnight cannot replace tomorrow's code.
+            if (stored?.day > day) { tx.abort(); return; }
+            if (stored?.day === day && typeof stored.code === 'string' &&
+                at - stored.lastActive < idleLimit) {
+              code = stored.code;
+            } else {
+              code = crypto.randomUUID();
+            }
+            const lastActive = code === stored?.code ? Math.max(at, stored.lastActive) : at;
+            codes.put({ day, code, lastActive }, site);
+          };
+          tx.oncomplete = () => resolve(code);
+          tx.onabort = () => reject(new Error('Storage unavailable'));
+        } catch (error) {
+          reject(error);
+        } finally {
+          db.close();
+        }
+      };
+    });
+  }
+
+  async function read(method, body) {
     const response = await fetch(service + '/counts/' + site, {
-      method, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      method, body, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
       keepalive: method === 'POST', signal: window.AbortSignal?.timeout?.(8000)
     });
-    if (!response.ok) throw new Error();
-    const { today, total } = await response.json();
+    if (!response.ok) throw Object.assign(new Error(), { status: response.status });
+    const data = await response.json();
+    const { total, day, metric } = data;
+    const today = data.visitsToday ?? data.today;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error();
     if (!Number.isSafeInteger(today) || !Number.isSafeInteger(total) || today < 0 || total < today) {
       throw new Error();
     }
-    return { today, total };
+    return { today, total, day, metric };
   }
 
   // A visible footer can get more recent totals without creating a visit.
@@ -146,31 +196,58 @@
   }
 
   async function update(record) {
-    if (document.visibilityState !== 'visible' || pending) return;
+    if (document.visibilityState !== 'visible') return;
+    if (excluded()) record = false;
+    if (record) lastActivity = Date.now();
+    if (pending) {
+      if (record) queuedVisit = true;
+      return;
+    }
     pending = true;
     const startDay = currentDay();
     try {
-      let counts;
+      // Let the server supply the IST date. Refreshes of the visible counter
+      // only read the totals and never extend a visit.
+      let counts = await read('GET');
       if (record) {
-        lastAttempt = Date.now();
-        try {
-          counts = await read('POST');
-          lastVisitDay = startDay;
-        } catch {
-          // A read-only request may still return the saved totals.
+        for (let attempt = 0; attempt < 2; attempt++) {
+          let code;
+          if (counts.metric === 'daily-ip-sessions') {
+            // Blocked storage falls back to the original once-per-IP request.
+            code = await sessionCode(counts.day, lastActivity).catch(() => undefined);
+          } else if (counts.metric !== 'daily-ip') {
+            break;
+          }
+          if (excluded()) break;
+          try {
+            counts = await read('POST', code ? counts.day + ' ' + code : undefined);
+            lastVisitDay = startDay;
+            recordedDay = counts.day;
+            recordedCode = code;
+            break;
+          } catch (error) {
+            // Midnight can fall between reading the date and posting the visit.
+            if (attempt || error.status !== 409) break;
+            counts = await read('GET');
+          }
         }
       }
-      const { today, total } = counts || await read('GET');
+      const { today, total } = counts;
+      link.title = 'Visits include returns after 30 minutes of inactivity. Daily counts reset at midnight IST.';
       daily.show(today);
       cumulative.show(total);
       if (!label.contains(daily.part)) label.replaceChildren(daily.part, cumulative.part);
-      link.setAttribute('aria-label', 'Visitors today ' + today + ', total visits ' + total + '. View daily report.');
+      link.setAttribute('aria-label', 'Visits today ' + today + ', total visits ' + total + '. View daily report.');
     } catch {
       link.removeAttribute('aria-label');
       label.textContent = 'Daily visits';
     } finally {
       lastRead = Date.now();
       pending = false;
+      if (queuedVisit) {
+        queuedVisit = false;
+        void update(true);
+      }
       scheduleRead();
       clearTimeout(midnight);
       midnight = setTimeout(() => update(false), Math.max(1000, (startDay + 1) * dayLength - indiaTime() + 1000));
@@ -183,14 +260,37 @@
       scheduleRead();
     }).observe(counter);
   }
+  // Record only the time of activity, locally. Other tabs share this timestamp.
+  // A background timer, by itself, must never start or extend a visit.
+  function touch() {
+    clearTimeout(touchTimer);
+    touchTimer = undefined;
+    if (excluded() || !recordedCode || lastVisitDay !== currentDay()) return;
+    const previous = recordedCode;
+    const at = lastActivity;
+    sessionCode(recordedDay, at).then(code => {
+      if (code !== previous && lastActivity === at) void update(true);
+    }).catch(() => {});
+  }
+  function activity() {
+    if (excluded() || document.visibilityState !== 'visible') return;
+    const now = Date.now();
+    if (now - lastActivity >= idleLimit || lastVisitDay !== currentDay()) {
+      if (!pending || now - lastActivity >= idleLimit) void update(true);
+      return;
+    }
+    lastActivity = now;
+    if (recordedCode && !touchTimer) touchTimer = setTimeout(touch, 1000);
+  }
   function onReturn() {
-    scheduleRead();
-    update(lastVisitDay !== currentDay());
+    if (document.visibilityState === 'visible') void update(true);
+    else if (touchTimer) touch();
+  }
+  for (const event of ['pointerdown', 'keydown', 'scroll', 'hashchange']) {
+    window.addEventListener(event, activity, { passive: true });
   }
   document.addEventListener('visibilitychange', onReturn);
   window.addEventListener('pageshow', event => { if (event.persisted) onReturn(); });
-  window.addEventListener('hashchange', () => {
-    if (lastVisitDay !== currentDay() && Date.now() - lastAttempt >= 30000) update(true);
-  });
+  window.addEventListener('focus', activity);
   update(true);
 })();

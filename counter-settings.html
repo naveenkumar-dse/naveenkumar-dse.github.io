@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Visit counter settings | Naveen Kumar</title>
+  <link rel="icon" href="/favicon.svg">
+  <style>
+    body { margin: 0; background: #f7f9fb; color: #143959; font: 1rem/1.6 system-ui, sans-serif; border-top: 4px solid #143959; }
+    main { width: min(34rem, 88%); margin: 10vh auto; }
+    h1 { font: 500 clamp(2rem, 6vw, 2.6rem)/1.15 Georgia, serif; }
+    output { display: block; margin: 1.7rem 0 .85rem; font-weight: 600; }
+    button { background: #143959; font: inherit; color: white; border: 0; padding: .65rem 1.1rem; border-radius: .35rem; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #068276; outline-offset: 4px; }
+    button:hover { background: #086456; }
+    small { display: block; color: #455f75; margin: 1.5rem 0; font-size: .92rem; }
+    a { color: #125477; text-underline-offset: .18rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Visit counter settings</h1>
+    <p>This setting applies to both <a href="/">Naveen Kumar’s website</a> and the
+      <a href="/dse-doctoral-alumni/">DSE alumni directory</a>.</p>
+    <output id="state" aria-live="polite">Checking this browser…</output>
+    <button type="button" hidden></button>
+    <noscript>Enable JavaScript to save this preference.</noscript>
+    <small>The setting is saved in this browser. Set it separately on other devices and again if you clear site data. It does not affect anyone else on the same Wi-Fi.</small>
+  </main>
+  <script>
+    const key = 'nk-exclude-visits';
+    const statusLine = document.querySelector('output');
+    const button = document.querySelector('button');
+    function showSetting(change = false) {
+      try {
+        if (change) {
+          if (localStorage.getItem(key) === 'yes') localStorage.removeItem(key);
+          else localStorage.setItem(key, 'yes');
+        }
+        const excluded = localStorage.getItem(key) === 'yes';
+        statusLine.textContent = excluded ? 'Visits from this browser are excluded on both sites.' : 'Visits from this browser are counted.';
+        button.textContent = excluded ? 'Count my visits again' : 'Exclude my visits';
+        button.hidden = false;
+      } catch {
+        statusLine.textContent = 'Allow site storage in this browser to save your preference.';
+        button.hidden = true;
+      }
+    }
+    button.addEventListener('click', () => showSetting(true));
+    window.addEventListener('storage', () => showSetting());
+    window.addEventListener('pageshow', () => showSetting());
+    showSetting();
+  </script>
+</body>
+</html>
