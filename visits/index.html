@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <title>Website visits | Naveen Kumar</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="report.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="/">Naveen Kumar</a>
+    <nav aria-label="Websites">
+      <a href="/dse-doctoral-alumni/">DSE Doctoral Alumni Project</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="line">
+    <h1>Website visits</h1>
+    <div class="update">
+      <time id="stamp"></time>
+      <button type="button" id="refresh">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6v5h-5M20 11a8 8 0 1 0-2 6.5"/>
+        </svg>Refresh
+      </button>
+    </div>
+  </div>
+  <p id="status" role="status">Loading daily counts…</p>
+  <noscript>Enable JavaScript to view the visit report.</noscript>
+  <div id="report" hidden>
+    <nav class="summaries" aria-label="Select a website for daily counts">
+      <a href="#alumni" data-site="alumni">
+        <h2>DSE alumni directory</h2>
+        <dl>
+          <div><dt>Visits today</dt><dd>—</dd></div>
+          <div><dt>Total visits</dt><dd>—</dd></div>
+        </dl>
+      </a>
+      <a href="#personal" data-site="personal">
+        <h2>Personal website</h2>
+        <dl>
+          <div><dt>Visits today</dt><dd>—</dd></div>
+          <div><dt>Total visits</dt><dd>—</dd></div>
+        </dl>
+      </a>
+    </nav>
+    <section aria-labelledby="heading">
+      <div class="line filters">
+        <div class="heading">
+          <h2 id="heading">Daily counts</h2>
+          <a id="compare" href="#both">Compare both sites</a>
+        </div>
+        <div class="ranges" role="group" aria-label="Reporting period">
+          <button type="button" data-days="7">7 days</button>
+          <button type="button" data-days="30">30 days</button>
+          <button type="button" data-days="all">All dates</button>
+        </div>
+      </div>
+      <div class="history">
+        <table>
+          <thead></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <p id="start"></p>
+    </section>
+  </div>
+  <div class="notes">
+    <details>
+      <summary>How visits are counted</summary>
+      <p>Each site counts a new visit when a browser returns after 30 minutes of inactivity or on a new day. Refreshing a page or moving between pages during a visit keeps the same count.</p>
+      <p>Two browsers on the same Wi-Fi can record two visits and one unique IP address. Changing networks can add an IP address. Each day begins at midnight in India.</p>
+      <p>Repeat visits have been included since the update on 30 December 2026. Earlier visits and visits from browsers that block storage count once per IP address per day. The counter uses temporary codes and stores no raw IP addresses.</p>
+    </details>
+    <a id="preference" href="/counter-settings.html">Manage my visits</a>
+  </div>
+</main>
+</body>
+</html>
