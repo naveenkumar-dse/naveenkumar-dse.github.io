@@ -109,16 +109,30 @@
     $('#preference').textContent = excluded ? 'Your visits are excluded on this browser' : 'Manage my visits';
   }
 
+  // A temporary connection failure must not replace the last good report.
+  async function getHistory() {
+    for (const delay of [0, 750, 2000]) {
+      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+      try {
+        const response = await fetch(endpoint, {
+          cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+          signal: window.AbortSignal?.timeout?.(8000)
+        });
+        if (response.ok) return response;
+        if (response.status === 429 || response.status === 403) break;
+      } catch {
+        if (navigator.onLine === false) break;
+      }
+    }
+    throw new Error('Daily counts are unavailable');
+  }
+
   async function refresh() {
     if ($('#refresh').disabled) return;
     clearTimeout(timer);
     $('#refresh').disabled = true;
     try {
-      const response = await fetch(endpoint, {
-        cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
-        signal: window.AbortSignal?.timeout?.(12000)
-      });
-      if (!response.ok) throw new Error();
+      const response = await getHistory();
       const { day, now, rows } = await response.json();
       if (!validDay(day) || !Number.isSafeInteger(now) || !Array.isArray(rows)) throw new Error();
       const byId = { personal: new Map(), alumni: new Map() };
