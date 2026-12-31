@@ -4,9 +4,6 @@
   const verified = snapshot?.papers && /^\d{4}-\d{2}-\d{2}$/.test(snapshot.date)
     ? new Date(snapshot.date+'T00:00:00Z') : null;
   if (verified && Number.isFinite(verified.getTime()) && verified.toISOString().slice(0,10) === snapshot.date) {
-    const checked = verified.toLocaleDateString('en-GB', {
-      day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
-    });
     for (const link of document.querySelectorAll('[data-scholar]')) {
       const record = snapshot.papers[link.dataset.scholar];
       const title = link.closest('.entry').querySelector('h3').textContent.trim();
@@ -19,15 +16,8 @@
       const number = document.createElement('b');
       number.textContent = count;
       link.append(number);
-      link.title = count+units+' on Google Scholar as of '+checked;
+      link.title = count+units+' on Google Scholar';
       link.setAttribute('aria-label', link.title+' for '+title);
-    }
-    const note = document.querySelector('.scholar-verified');
-    if (note && document.querySelector('[data-scholar] b')) {
-      const date = note.querySelector('time');
-      date.dateTime = snapshot.date;
-      date.textContent = checked;
-      note.hidden = false;
     }
   }
 

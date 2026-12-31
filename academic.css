@@ -141,8 +141,7 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
   gap: .18rem 1rem; margin-bottom: .45rem;
 }
 .publication-heading h2 { margin-bottom: 0; }
-.scholar-verified { color: var(--muted); font: 1rem/1.45 var(--sans); }
-.scholar-verified time { white-space: nowrap; }
+.scholar-profile { font: 1rem/1.45 var(--sans); }
 .yrrow { --first-column: 5.4rem; }
 .conferences .plain { --first-column: 7.1rem; }
 .entry, .plain li, .yrrow {
@@ -379,7 +378,6 @@ footer [data-visitor-count] { text-align: center; }
   .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1.6rem; }
 }
 @media (max-width: 23.5rem) {
-  .scholar-verified { font-size: .95rem; }
   :root { --gutter: 1rem; }
   .research .meta { column-gap: .56rem; }
   .research .tog { gap: .22rem; }
