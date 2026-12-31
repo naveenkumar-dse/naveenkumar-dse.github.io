@@ -1,8 +1,10 @@
 (() => {
   'use strict';
   const snapshot = window.scholarCounts;
-  if (snapshot?.papers && /^\d{4}-\d{2}-\d{2}$/.test(snapshot.date)) {
-    const checked = new Date(snapshot.date+'T00:00:00Z').toLocaleDateString('en-GB', {
+  const verified = snapshot?.papers && /^\d{4}-\d{2}-\d{2}$/.test(snapshot.date)
+    ? new Date(snapshot.date+'T00:00:00Z') : null;
+  if (verified && Number.isFinite(verified.getTime()) && verified.toISOString().slice(0,10) === snapshot.date) {
+    const checked = verified.toLocaleDateString('en-GB', {
       day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
     });
     for (const link of document.querySelectorAll('[data-scholar]')) {
@@ -19,6 +21,13 @@
       link.append(number);
       link.title = count+units+' on Google Scholar as of '+checked;
       link.setAttribute('aria-label', link.title+' for '+title);
+    }
+    const note = document.querySelector('.scholar-verified');
+    if (note && document.querySelector('[data-scholar] b')) {
+      const date = note.querySelector('time');
+      date.dateTime = snapshot.date;
+      date.textContent = checked;
+      note.hidden = false;
     }
   }
 
