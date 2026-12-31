@@ -21,8 +21,7 @@
 <body>
   <main>
     <h1>Visit counter settings</h1>
-    <p>This setting applies to both <a href="/">Naveen Kumar’s website</a> and the
-      <a href="/dse-doctoral-alumni/">DSE alumni directory</a>.</p>
+    <p>This setting applies to <a href="/">Naveen Kumar’s website</a>. Manage your visits to the alumni directory separately in its <a href="https://dse-alumni-project.github.io/visits/#settings">visit report</a>.</p>
     <output id="state" aria-live="polite">Checking this browser…</output>
     <button type="button" hidden></button>
     <noscript>Enable JavaScript to save this preference.</noscript>
@@ -39,7 +38,7 @@
           else localStorage.setItem(key, 'yes');
         }
         const excluded = localStorage.getItem(key) === 'yes';
-        statusLine.textContent = excluded ? 'Visits from this browser are excluded on both sites.' : 'Visits from this browser are counted.';
+        statusLine.textContent = excluded ? 'Visits from this browser are excluded on this site.' : 'Visits from this browser are counted.';
         button.textContent = excluded ? 'Count my visits again' : 'Exclude my visits';
         button.hidden = false;
       } catch {
