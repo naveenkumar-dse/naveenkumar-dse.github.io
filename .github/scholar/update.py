@@ -7,8 +7,6 @@ import re
 import subprocess
 from urllib.parse import parse_qs, urlsplit
 
-from lxml import html
-
 HERE = Path(__file__).resolve().parent
 PAPERS = json.loads((HERE / "papers.json").read_text(encoding="utf-8"))
 OUTPUT = HERE.parents[1] / "scholar-counts.js"
@@ -78,6 +76,8 @@ def integer(value):
     return int(value.replace(",", ""))
 
 def parse_profile(source):
+    from lxml import html
+
     doc = html.fromstring(source, parser=html.HTMLParser(encoding="utf-8", no_network=True))
     name = doc.get_element_by_id("gsc_prf_in").text_content().strip()
     bio = doc.get_element_by_id("gsc_prf_i").text_content().lower()
@@ -122,13 +122,18 @@ def parse_profile(source):
 def read_snapshot(path):
     value = path.read_text(encoding="utf-8").strip()
     require(value.startswith(PREFIX) and value.endswith(";"), "Invalid saved file")
-    snapshot = json.loads(value[len(PREFIX):-1])
+    return decode_snapshot(value[len(PREFIX):-1])
+
+def decode_snapshot(value):
+    snapshot = json.loads(value)
+    require(set(snapshot) == {"date", "papers"}, "Unexpected snapshot fields")
     checked = date.fromisoformat(snapshot["date"])
     rows = snapshot["papers"]
     require(rows.keys() == PAPERS.keys() and any(rows.values()), "Incomplete saved records")
     for row in rows.values():
         if row is not None:
-            require(type(row["count"]) is int and 0 < row["count"] < 1_000_000_000 and
+            require(set(row) == {"count", "cites"} and type(row["count"]) is int and
+                    0 < row["count"] < 1_000_000_000 and
                     CLUSTERS.fullmatch(row["cites"]), "Invalid saved citation data")
     return checked, rows
 
@@ -151,6 +156,7 @@ def refresh(path=OUTPUT):
     save(rows, datetime.now(IST).date(), path)
 
 def run(path=OUTPUT):
+    before = path.read_bytes()
     try:
         refresh(path)
     except Unavailable as exc:
@@ -173,6 +179,9 @@ def run(path=OUTPUT):
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
             print(f"status={status}", file=output)
+            if status == "verified" and path.read_bytes() != before:
+                data = {"date": checked.isoformat(), "papers": rows}
+                print("snapshot=" + json.dumps(data, separators=(",", ":")), file=output)
     return status
 
 if __name__ == "__main__":

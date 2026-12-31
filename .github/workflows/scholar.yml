@@ -17,27 +17,27 @@ concurrency:
 jobs:
   update:
     if: github.repository == 'naveenkumar-dse/naveenkumar-dse.github.io' && github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
-      contents: write
-      pages: write
+      contents: read
+    outputs:
+      status: ${{ steps.scholar.outputs.status }}
+      snapshot: ${{ steps.scholar.outputs.snapshot }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Test the citation checks
         run: |
           set -euo pipefail
-          python -m venv "$RUNNER_TEMP/scholar"
+          python3.12 -m venv "$RUNNER_TEMP/scholar"
           source "$RUNNER_TEMP/scholar/bin/activate"
           python -m pip install --only-binary=:all: --require-hashes -r .github/scholar/requirements.txt
           python -B -m unittest discover -s .github/scholar -p 'test_*.py'
       - name: Check Google Scholar
         id: scholar
+        if: github.event_name != 'push'
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/scholar/bin/python" -B .github/scholar/update.py
@@ -46,16 +46,33 @@ jobs:
       - name: Confirm that the last verified counts and date are unchanged
         if: steps.scholar.outputs.status == 'retained'
         run: git diff --exit-code --quiet -- scholar-counts.js
+
+  publish:
+    needs: update
+    if: github.event_name != 'push' && needs.update.outputs.status == 'verified' && needs.update.outputs.snapshot != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate the date, publication identifiers and figures again
+        env:
+          VERIFIED_COUNTS: ${{ needs.update.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          python3 -B .github/scholar/publish.py
+          node --check scholar-counts.js
+          git diff --check -- scholar-counts.js
+          test "$(git diff --name-only)" = "scholar-counts.js"
       - name: Publish only the validated counts
-        if: steps.scholar.outputs.status == 'verified'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- scholar-counts.js; then
-            echo "The website already has these verified figures and date."
-            exit 0
-          fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.source.branch')" = "main"
           test "$(git diff --name-only)" = "scholar-counts.js"
           git config user.name 'github-actions[bot]'

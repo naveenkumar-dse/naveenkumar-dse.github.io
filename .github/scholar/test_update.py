@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 import update
+import publish
 
 def example():
     rows = []
@@ -29,6 +30,48 @@ def example():
             '<table>' + ''.join(reversed(rows)) + '</table>').encode()
 
 class RefreshTests(unittest.TestCase):
+    def test_only_changed_verified_counts_reach_the_publisher(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            path = Path(tmp)/'scholar-counts.js'
+            published = Path(tmp)/'previous.js'
+            output = Path(tmp)/'output'
+            initial = update.parse_profile(example())
+            update.save(initial, date.today()-timedelta(days=1), path)
+            published.write_bytes(path.read_bytes())
+            for first_check in (True, False):
+                with patch.dict(os.environ, {'GITHUB_OUTPUT': str(output), 'GITHUB_STEP_SUMMARY': ''}), \
+                        patch.object(update, 'read_public', side_effect=[
+                            b'User-agent: *\nAllow: /citations?user=', example().replace(b'>5</a>', b'>6</a>')]):
+                    output.write_text('')
+                    self.assertEqual(update.run(path), 'verified')
+                    values = dict(line.split('=', 1) for line in output.read_text().splitlines())
+                    self.assertEqual('snapshot' in values, first_check)
+                    if first_check:
+                        publish.prepare(values['snapshot'], published)
+                        self.assertEqual(published.read_bytes(), path.read_bytes())
+
+    def test_publish_rejects_stale_or_unexpected_data(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'scholar-counts.js'
+            today = update.datetime.now(update.IST).date()
+            update.save(update.parse_profile(example()), today, path)
+            before = path.read_bytes()
+            data = json.loads(path.read_text().removeprefix(update.PREFIX).strip().removesuffix(';'))
+            key = next(k for k, v in data['papers'].items() if v)
+            for delta in [
+                {'date': str(today-timedelta(days=1))},
+                {'date': str(today+timedelta(days=1))},
+                {'papers': {**data['papers'], key: None}},
+                {'papers': {**data['papers'], 'unrecognised': None}},
+                {'papers': {**data['papers'], key: {'count': 6, 'cites': 'abc'}}},
+                {'papers': {**data['papers'], key: {'count': True, 'cites': '111'}}},
+                {'papers': {**data['papers'], key: {'count': 6, 'cites': '111', 'url': 'bad'}}},
+                {'unexpected': True}
+            ]:
+                with self.subTest(fields=delta.keys()), self.assertRaises(ValueError):
+                    publish.prepare(json.dumps({**data, **delta}), path)
+                self.assertEqual(path.read_bytes(), before)
+
     def test_blocked_requests_retain_counts_and_date(self):
         allowed = b'User-agent: *\nAllow: /citations?user=\n200'
         with TemporaryDirectory() as tmp:
