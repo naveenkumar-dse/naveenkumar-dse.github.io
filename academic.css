@@ -86,23 +86,30 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
   grid-template-columns: 33% minmax(0,1fr); column-gap: 6%; grid-template-rows: auto 1fr;
 }
 .portrait {
-  grid-area: portrait; position: relative;
-  height: clamp(17rem,22.5vw,19.5rem); margin-right: -4rem;
+  --photo-height: clamp(20rem, 26vw, 23rem);
+  --edge: min(-1.5rem, (var(--width) - 100vw) / 2);
+  --fade: min(5.6vw, 4.4rem);
+  grid-area: portrait; position: relative; isolation: isolate;
+  height: var(--photo-height);
+  clip-path: inset(0 calc(-1 * var(--fade)) 0 var(--edge));
 }
 .portrait::before {
-  content: ""; position: absolute; inset: 0 0 0 min(-1.5rem, calc((var(--width) - 100vw) / 2));
-  background: var(--bg);
+  content: ""; position: absolute; inset: 0 -50vw;
+  background:
+    radial-gradient(ellipse calc(var(--photo-height) * .68) calc(var(--photo-height) * .88) at 50% 40%, white 30%, transparent 96%),
+    radial-gradient(ellipse 18rem 15rem at calc(50% - 12rem) 67%, #ebd5ab, transparent 96%),
+    radial-gradient(ellipse 35rem 27rem at calc(50% - 6rem) 70%, #aabec9, #456079 72%, var(--navy));
 }
 .portrait img {
-  position: absolute; height: 100%; width: auto; left: calc(50% - 2rem); transform: translateX(-50%); display: block;
-  mask-image: linear-gradient(to right, transparent,black 14% 82%,transparent);
+  position: absolute; height: 118%; width: auto; left: 53%; top: -1%; transform: translateX(-50%); display: block;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, black 19% 78%, transparent);
 }
 .portrait::after {
-  content: ""; position: absolute; inset: 0 -1px -1px min(-1.5rem, calc((var(--width) - 100vw) / 2));
+  content: ""; position: absolute; inset: 0 calc(-1 * var(--fade)) 0 var(--edge);
   background:
-    linear-gradient(0deg,var(--navy) 3%,rgb(14 42 71/.74) 12%,transparent 35%),
-    radial-gradient(ellipse 19rem 22rem at calc(100% - min(17.25vw,16.25rem)) 35%, transparent 26%,rgb(14 42 71/.15) 70%,rgb(14 42 71/.37) 100%),
-    linear-gradient(to left,var(--navy) 1%,transparent 12.5rem);
+    linear-gradient(to top, var(--navy) 1%, rgb(14 42 71 / .79) 9%, rgb(14 42 71 / .19) 23%, transparent 42%),
+    linear-gradient(to left, var(--navy) 1%, rgb(14 42 71 / .72) min(9%, 4rem), transparent min(32%, 11.5rem));
 }
 .bio { grid-area: bio; align-self: center; padding-block: 1.65rem; z-index: 1; }
 .role, .school { font: 1.215rem/1.36 var(--sans); }
@@ -280,6 +287,7 @@ footer [data-visitor-count] { text-align: center; }
 
 @media (max-width: 65rem) {
   .intro { column-gap: 5%; grid-template-columns: 38% minmax(0,1fr); }
+  .portrait { --photo-height: clamp(18rem, 34vw, 21rem); --fade: 4.8vw; }
   .bio { padding-block: 1.4rem; }
   .summary { font-size: 1.1rem; }
   .actions a { padding-inline: .9rem; }
@@ -291,7 +299,6 @@ footer [data-visitor-count] { text-align: center; }
   nav { width: 100%; display: grid; grid-template-columns: 1fr 1fr; padding: .5rem 0 1rem; gap: 0 1rem; }
   nav a { width: fit-content; }
   .intro { grid-template-columns: 36% minmax(0, 1fr); }
-  .portrait { height: 17.5rem; }
   .contact { margin-top: 0; }
   .email, .social { font-size: 1rem; gap: .6rem; }
   .actions { font-size: 1rem; }
@@ -311,10 +318,13 @@ footer [data-visitor-count] { text-align: center; }
 @media (max-width: 47rem) {
   :root { --gutter: 1.25rem; }
   .intro { display: flex; flex-direction: column; }
-  .portrait { margin: 0 calc(-1 * var(--gutter)); height: clamp(14.25rem,64vw,17.75rem); background: white; overflow: hidden; }
-  .portrait::before { display: none; }
-  .portrait img { left: 50%; height: 107%; }
-  .portrait::after { inset: 0; background: linear-gradient(transparent 54%,rgb(14 42 71/.85) 84%,var(--navy) 100%), radial-gradient(ellipse 15rem 16rem at center 38%, transparent 25%, rgb(14 42 71/.27) 100%); }
+  .portrait {
+    --photo-height: clamp(17.5rem, 77vw, 20.5rem);
+    --edge: 0px; --fade: 0px;
+    margin: 0 calc(-1 * var(--gutter)); overflow: hidden;
+  }
+  .portrait img { left: calc(50% + .6rem); height: 119%; top: -2%; }
+  .portrait::after { background: linear-gradient(to top, var(--navy) 3%, rgb(14 42 71 / .93) 12%, rgb(14 42 71 / .20) 25%, transparent 37%); }
   .bio { align-self: stretch; margin-top: -3.1rem; padding: 0; }
   .brand { font-size: 1.2rem; }
   .role { font-size: 1.07rem; margin-top: .35rem; }
