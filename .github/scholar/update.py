@@ -1,6 +1,7 @@
 """Refresh citation figures from one public author page. Never request a search result."""
 from datetime import date, datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -21,14 +22,28 @@ def require(condition, reason):
     if not condition:
         raise ValueError(reason)
 
+class Unavailable(Exception):
+    """Scholar did not provide a page. Keep the previously verified figures."""
+
 def read_public(url):
     # No cookies, sign-in, redirects, retries or alternate hosts.
-    data = subprocess.check_output([
-        "curl", "--disable", "--fail", "--silent", "--show-error", "--proto", "=https",
+    response = subprocess.run([
+        "curl", "--disable", "--silent", "--show-error", "--proto", "=https",
         "--user-agent", "NaveenAcademicProfile/1.0 (+https://naveenkumar-dse.github.io/)",
-        "--max-time", "30", "--max-filesize", "2000000", url
-    ], timeout=35)
+        "--max-time", "30", "--max-filesize", "2000000", "--write-out", r"\n%{response_code}", url
+    ], stdout=subprocess.PIPE, timeout=35)
+    if response.returncode in (6, 7, 28, 52, 56):
+        raise Unavailable("Network unavailable")
+    response.check_returncode()
+    data, _, status = response.stdout.rpartition(b"\n")
+    require(re.fullmatch(rb"[0-9]{3}", status), "Missing HTTP status")
+    code = int(status)
+    if code in (403, 429) or 500 <= code < 600:
+        raise Unavailable(f"HTTP {code}")
+    require(code == 200, f"Unexpected HTTP status {code}")
     require(0 < len(data) <= 2000000, "Invalid response size")
+    if url == PROFILE and (b'id="captcha-form"' in data or b"unusual traffic from your computer network" in data):
+        raise Unavailable("Google Scholar requested a manual check")
     return data
 
 def permitted(robots):
@@ -104,11 +119,24 @@ def parse_profile(source):
     require(any(rows.values()), "No citation counts returned")
     return {key: rows[key] for key in PAPERS}
 
+def read_snapshot(path):
+    value = path.read_text(encoding="utf-8").strip()
+    require(value.startswith(PREFIX) and value.endswith(";"), "Invalid saved file")
+    snapshot = json.loads(value[len(PREFIX):-1])
+    checked = date.fromisoformat(snapshot["date"])
+    rows = snapshot["papers"]
+    require(rows.keys() == PAPERS.keys() and any(rows.values()), "Incomplete saved records")
+    for row in rows.values():
+        if row is not None:
+            require(type(row["count"]) is int and 0 < row["count"] < 1_000_000_000 and
+                    CLUSTERS.fullmatch(row["cites"]), "Invalid saved citation data")
+    return checked, rows
+
 def save(rows, checked, path=OUTPUT):
     if path.exists():
-        old = json.loads(path.read_text(encoding="utf-8").removeprefix(PREFIX).strip().removesuffix(";"))
-        require(checked >= date.fromisoformat(old["date"]), "Older snapshot rejected")
-        for key, row in old["papers"].items():
+        previous, old = read_snapshot(path)
+        require(checked >= previous, "Older snapshot rejected")
+        for key, row in old.items():
             require(not row or rows.get(key), "Previously reported count missing. Retaining the snapshot.")
     data = {"date": checked.isoformat(), "papers": rows}
     rendered = PREFIX + json.dumps(data, indent=2) + ";\n"
@@ -116,12 +144,36 @@ def save(rows, checked, path=OUTPUT):
     temporary.write_text(rendered, encoding="utf-8")
     temporary.replace(path)
 
-def refresh():
+def refresh(path=OUTPUT):
     require(permitted(read_public("https://scholar.google.com/robots.txt").decode()),
             "Public author access is no longer explicitly allowed")
     rows = parse_profile(read_public(PROFILE))
-    save(rows, datetime.now(IST).date())
-    print(f"Matched {len(rows)} papers. Scholar displays counts for {sum(bool(x) for x in rows.values())}.")
+    save(rows, datetime.now(IST).date(), path)
+
+def run(path=OUTPUT):
+    try:
+        refresh(path)
+    except Unavailable as exc:
+        checked, rows = read_snapshot(path)
+        require(checked <= datetime.now(IST).date(), "Future date in saved data")
+        status = "retained"
+        message = (f"Google Scholar unavailable ({exc}). No counts were refreshed. "
+                   f"Retained the figures verified on {checked}. The next daily run will check again.")
+        print("::warning title=Previous citation counts retained::" + message)
+    else:
+        checked, rows = read_snapshot(path)
+        status = "verified"
+        message = f"Verified all {len(rows)} publications on Google Scholar on {checked}."
+        print(message)
+    count = sum(row is not None for row in rows.values())
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            print(f"### Citation counts {status}\n\n{message}\n\n"
+                  f"Counts displayed for {count} of {len(rows)} publications.", file=summary)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            print(f"status={status}", file=output)
+    return status
 
 if __name__ == "__main__":
-    refresh()
+    run()

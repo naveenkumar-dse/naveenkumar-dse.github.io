@@ -1,8 +1,12 @@
 """Offline checks for the public Scholar refresh."""
+from contextlib import redirect_stdout
 from datetime import date, timedelta
 from html import escape
+from io import StringIO
 import json
+import os
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -25,6 +29,59 @@ def example():
             '<table>' + ''.join(reversed(rows)) + '</table>').encode()
 
 class RefreshTests(unittest.TestCase):
+    def test_blocked_requests_retain_counts_and_date(self):
+        allowed = b'User-agent: *\nAllow: /citations?user=\n200'
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'counts.js'
+            output, summary = Path(tmp)/'output', Path(tmp)/'summary'
+            yesterday = date.today() - timedelta(days=1)
+            update.save(update.parse_profile(example()), yesterday, path)
+            original = path.read_bytes()
+            for status in (403, 429, 503, 200):
+                result = b'<form id="captcha-form"></form>\n' + str(status).encode()
+                with self.subTest(code=status), patch.dict(os.environ, {
+                    'GITHUB_OUTPUT': str(output), 'GITHUB_STEP_SUMMARY': str(summary)
+                }), patch.object(update.subprocess, 'run', side_effect=[
+                    CompletedProcess([], 0, allowed), CompletedProcess([], 0, result)
+                ]) as request, redirect_stdout(StringIO()) as log:
+                    output.write_text('')
+                    summary.write_text('')
+                    self.assertEqual(update.run(path), 'retained')
+                    self.assertEqual(request.call_count, 2)
+                    self.assertIn('::warning', log.getvalue())
+                    self.assertIn(str(yesterday), summary.read_text())
+                    self.assertIn('No counts were refreshed', summary.read_text())
+                    self.assertEqual(output.read_text(), 'status=retained\n')
+                    self.assertEqual(path.read_bytes(), original)
+
+    def test_recovery_verifies_the_new_count(self):
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {
+                'GITHUB_OUTPUT': '', 'GITHUB_STEP_SUMMARY': ''
+        }), patch.object(update.subprocess, 'run', side_effect=[
+            CompletedProcess([], 0, b'User-agent: *\nAllow: /citations?user=\n200'),
+            CompletedProcess([], 0, example().replace(b'>5</a>', b'>6</a>') + b'\n200')
+        ]), redirect_stdout(StringIO()):
+            path = Path(tmp)/'counts.js'
+            update.save(update.parse_profile(example()), date.today()-timedelta(days=1), path)
+            self.assertEqual(update.run(path), 'verified')
+            checked, rows = update.read_snapshot(path)
+            self.assertEqual(checked, update.datetime.now(update.IST).date())
+            self.assertTrue(all(r['count'] == 6 for r in rows.values() if r))
+
+    def test_bad_snapshot_and_wrong_author_still_fail(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'counts.js'
+            update.save(update.parse_profile(example()), date.today(), path)
+            original = path.read_text()
+            with patch.object(update, 'read_public', side_effect=[
+                b'User-agent: *\nAllow: /citations?user=', example().replace(b'Naveen Kumar', b'Wrong Name')
+            ]), self.assertRaises(ValueError):
+                update.run(path)
+            self.assertEqual(path.read_text(), original)
+            path.write_text(original.replace('"count": 5', '"count": -1'))
+            with patch.object(update, 'read_public', side_effect=update.Unavailable("HTTP 403")), self.assertRaises(ValueError):
+                update.run(path)
+
     def test_matches_by_id_and_preserves_empty_cells(self):
         rows = update.parse_profile(example())
         first, second, *_ = update.PAPERS
