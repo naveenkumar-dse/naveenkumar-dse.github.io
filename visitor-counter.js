@@ -120,7 +120,7 @@
   const dayLength = 86400000;
   const indiaTime = () => Date.now() + 330 * 60000;
   const currentDay = () => Math.floor(indiaTime() / dayLength);
-  const idleLimit = 30 * 60000;
+  const idleLimit = 3 * 60 * 60 * 1000;
   let lastActivity = 0;
   let lastVisitDay;
   let recordedDay;
@@ -134,8 +134,8 @@
   let midnight;
 
   // A read/write transaction serialises simultaneous visits in different tabs.
-  // The two websites share an origin, so each has its own record.
-  function sessionCode(day, at) {
+  // A visit belongs to the IST day on which it began. Only inactivity ends it.
+  function sessionCode(day, at, retryCode) {
     return new Promise((resolve, reject) => {
       const open = indexedDB.open('nk-daily-visits', 1);
       open.onupgradeneeded = () => open.result.createObjectStore('codes');
@@ -146,21 +146,21 @@
           const tx = db.transaction('codes', 'readwrite');
           const codes = tx.objectStore('codes');
           const lookup = codes.get(site);
-          let code;
+          let visit = null;
           lookup.onsuccess = () => {
             const stored = lookup.result;
-            // A delayed response just before midnight cannot replace tomorrow's code.
-            if (stored?.day > day) { tx.abort(); return; }
-            if (stored?.day === day && typeof stored.code === 'string' &&
-                at - stored.lastActive < idleLimit) {
-              code = stored.code;
-            } else {
-              code = crypto.randomUUID();
-            }
-            const lastActive = code === stored?.code ? Math.max(at, stored.lastActive) : at;
-            codes.put({ day, code, lastActive }, site);
+            // Ignore a delayed response if another tab has already moved to a later day.
+            if (stored?.day > day) return;
+            const active = typeof stored?.code === 'string' &&
+              at - stored.lastActive < idleLimit && stored.code !== retryCode;
+            const code = active ? stored.code : crypto.randomUUID();
+            const lastActive = active ? Math.max(at, stored.lastActive) : at;
+            // Records created before this change have only the original day.
+            const startDay = active ? (stored.startDay || stored.day) : day;
+            codes.put({ day, startDay, code, lastActive }, site);
+            visit = { code, startDay, fresh: !active };
           };
-          tx.oncomplete = () => resolve(code);
+          tx.oncomplete = () => resolve(visit);
           tx.onabort = () => reject(new Error('Storage unavailable'));
         } catch (error) {
           reject(error);
@@ -210,17 +210,23 @@
       // only read the totals and never extend a visit.
       let counts = await read('GET');
       if (record) {
+        let retryCode;
         for (let attempt = 0; attempt < 2; attempt++) {
-          let code;
+          let visit;
           if (counts.metric === 'daily-ip-sessions') {
             // Blocked storage falls back to the original once-per-IP request.
-            code = await sessionCode(counts.day, lastActivity).catch(() => undefined);
+            visit = await sessionCode(counts.day, lastActivity, retryCode).catch(() => undefined);
           } else if (counts.metric !== 'daily-ip') {
             break;
           }
-          if (excluded()) break;
+          if (excluded() || visit === null) break;
+          const code = visit?.code;
           try {
-            counts = await read('POST', code ? counts.day + ' ' + code : undefined);
+            // The service resets its daily records at midnight. A continuing
+            // visit updates local activity without adding a second visit.
+            if (!visit || visit.startDay === counts.day) {
+              counts = await read('POST', code ? counts.day + ' ' + code : undefined);
+            }
             lastVisitDay = startDay;
             recordedDay = counts.day;
             recordedCode = code;
@@ -228,12 +234,14 @@
           } catch (error) {
             // Midnight can fall between reading the date and posting the visit.
             if (attempt || error.status !== 409) break;
+            // A rejected first submission has not yet counted on either day.
+            if (visit?.fresh) retryCode = code;
             counts = await read('GET');
           }
         }
       }
       const { today, total } = counts;
-      link.title = 'Visits include returns after 30 minutes of inactivity. Daily counts reset at midnight IST.';
+      link.title = 'A new visit starts after 3 hours of inactivity. Daily totals reset at midnight IST.';
       daily.show(today);
       cumulative.show(total);
       if (!label.contains(daily.part)) label.replaceChildren(daily.part, cumulative.part);
@@ -268,8 +276,8 @@
     if (excluded() || !recordedCode || lastVisitDay !== currentDay()) return;
     const previous = recordedCode;
     const at = lastActivity;
-    sessionCode(recordedDay, at).then(code => {
-      if (code !== previous && lastActivity === at) void update(true);
+    sessionCode(recordedDay, at).then(visit => {
+      if (visit && visit.code !== previous && lastActivity === at) void update(true);
     }).catch(() => {});
   }
   function activity() {
