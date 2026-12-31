@@ -169,7 +169,7 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
   column-gap: .95rem;
 }
 .research .entry .year { padding-top: 0; white-space: nowrap; }
-.research .publication-number { margin-right: .18rem; color: var(--muted); font-family: var(--serif); }
+.research .publication-number { margin-left: .18rem; color: var(--muted); font-family: var(--serif); }
 .research .publication {
   grid-template-columns: minmax(0,1fr) auto;
   align-items: center; padding-block: .55rem;
