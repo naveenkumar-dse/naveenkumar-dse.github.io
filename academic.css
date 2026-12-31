@@ -97,7 +97,7 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
   content: ""; position: absolute; inset: 0 -50vw;
   background:
     /* Soft shading behind the face follows the portrait's scale. */
-    radial-gradient(ellipse calc(var(--photo-height) * .19) calc(var(--photo-height) * .26) at calc(50% - .2rem) 41%, rgb(34 16 10 / .27) 40%, rgb(34 16 10 / .235) 68%, transparent 98%),
+    radial-gradient(ellipse calc(var(--photo-height) * .19) calc(var(--photo-height) * .26) at calc(50% - .2rem) 41%, rgb(34 16 10 / .37) 40%, rgb(34 16 10 / .32) 68%, transparent 98%),
     radial-gradient(ellipse calc(var(--photo-height) * .68) calc(var(--photo-height) * .88) at 50% 40%, white 30%, transparent 96%),
     radial-gradient(ellipse 18rem 15rem at calc(50% - 12rem) 67%, #ebd5ab, transparent 96%),
     radial-gradient(ellipse 35rem 27rem at calc(50% - 6rem) 70%, #aabec9, #456079 72%, var(--navy));
