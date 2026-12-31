@@ -14,51 +14,47 @@
   <meta name="twitter:card" content="summary">
   <meta name="author" content="Naveen Kumar">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/lmsans10-regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="fonts/lmroman12-bold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=journals3">
+  <link rel="stylesheet" href="academic.css">
 </head>
-<body>
+<body class="conferences">
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="masthead-inner">
-    <a class="site-title" href="index.html">Naveen Kumar</a>
-    <nav>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Naveen Kumar</a>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" type="button" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg> Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html">Home</a>
       <a href="research.html">Research</a>
       <a href="policy.html">Policy &amp; Media</a>
       <a href="education.html">Education</a>
       <a href="teaching.html">Teaching</a>
-      <a href="conferences.html" class="active">Conferences &amp; Service</a>
+      <a href="conferences.html" aria-current="page">Conferences &amp; Service</a>
     </nav>
   </div>
 </header>
-<div class="page">
-<aside class="sidebar">
-  <div class="avatar"><img src="images/profile.jpg" alt="Naveen Kumar" onerror="this.parentNode.textContent='NK'"></div>
-  <h3>Naveen Kumar</h3>
-  <p class="bio-line">Assistant Professor of Economics<br>Delhi School of Economics</p>
-  <ul>
-    <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Delhi, India</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:naveenkumar@econdse.org">Email</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg><a href="https://scholar.google.com/citations?user=dgh8XS4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.3 17.2H6.8V9.1h1.5zM7.55 8.1a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zM17.6 13.2c0 2.3-1.7 4-4.3 4H10.1V9.1h3.2c2.6 0 4.3 1.8 4.3 4.1zm-1.6 0c0-1.6-1-2.8-2.9-2.8h-1.5v5.5h1.5c1.9 0 2.9-1.2 2.9-2.7z"/></svg><a href="https://orcid.org/0000-0003-3712-0877" target="_blank" rel="noopener">ORCID</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm4.5 4v10h2v-4h1.2l2.3 4h2.3l-2.6-4.4A3 3 0 0 0 11 7zm2 2h1.5a1 1 0 0 1 0 2H9.5z"/></svg><a href="https://www.researchgate.net/profile/Naveen-Kumar-355" target="_blank" rel="noopener">ResearchGate</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.7V9.7h2.6zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1-.02-2.2-1.35-2.2s-1.55 1.05-1.55 2.13V18h-2.6V9.7h2.5v1.1h.04a2.7 2.7 0 0 1 2.45-1.35c2.6 0 3.1 1.72 3.1 3.95z"/></svg><a href="https://in.linkedin.com/in/dr-naveen-kumar-phd-39345023a" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg><a href="https://www.ideasforindia.in/profile/naveen3" target="_blank" rel="noopener">Ideas for India</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg><a href="https://www.policyedge.in/author/naveen-kumar" target="_blank" rel="noopener">The Policy Edge</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><a href="http://econdse.org/econ-naveen/" target="_blank" rel="noopener">DSE Profile</a></li>
-  </ul>
-</aside>
-<main class="content">
-<h1>Conferences &amp; Service</h1>
+<main id="main">
+  <div class="banner"><div class="wrap"><h1>Conferences &amp; Service</h1></div></div>
+  <div class="wrap content">
 <h2>Conferences and Workshops</h2>
 <div class="yrlist">
-<div class="yrrow"><span class="when">2026</span><span>DSE Young Scholars Seminar (March)<span class="sep"></span>DSE–CDE–IEDS Seminar (June)</span></div>
-<div class="yrrow"><span class="when">2025</span><span>21st Macroeconomics and Finance Conference (December)<span class="sep"></span>IISER Bhopal PhD Colloquium (November)<span class="sep"></span>CECFEE Research and Policy Workshop (November)<span class="sep"></span>ADBI–SAU Conference on Climate Change and Resilience in South Asia (October)<span class="sep"></span>IMR Doctoral Conference, IIM Bangalore (January)</span></div>
-<div class="yrrow"><span class="when">2024</span><span>Advanced Graduate Workshop on Poverty, Development and Globalization (July)<span class="sep"></span>Economic Modelling Special Issue Conference, ISI Delhi (April)</span></div>
-<div class="yrrow"><span class="when">2023</span><span>South Asia Economic Policy Network Conference on Green Growth (October)<span class="sep"></span>Workshop on Productivity Growth in India, CDE, Delhi School of Economics (February)</span></div>
-<div class="yrrow"><span class="when">2022</span><span>Annual Economics Conference, Ahmedabad University (December)<span class="sep"></span>Annual Conference on Economic Growth and Development, ISI Delhi (December)<span class="sep"></span>SERI Doctoral Conference (December)</span></div>
-<div class="yrrow"><span class="when">2021</span><span>ISI–IGC Summer School in Development Economics (May)</span></div>
+<div class="yrrow"><span class="when">2026</span><p><a href="http://econdse.org/wp-content/uploads/CDE-IEDS-Parallel-Sessions-Schedule.pdf#page=4" target="_blank" rel="noopener" title="Programme – CDE–IEDS International Conference, Delhi School of Economics"><strong><em>CDE–IEDS International Conference, Delhi School of Economics</em></strong></a> (June)<span class="sep"></span><a href="http://econdse.org/econ-naveen/#elementor-tab-title-1105" target="_blank" rel="noopener" title="DSE faculty profile, Miscellaneous – DSE Young Scholars Seminar"><strong><em>DSE Young Scholars Seminar</em></strong></a> (March)</p></div>
+<div class="yrrow"><span class="when">2025</span><p><a href="https://www.scribd.com/document/974854988/21st-MFC-Tentative-Agenda-as-on-01-12-2025-1" target="_blank" rel="noopener" title="Tentative programme on Scribd, poster 2, 16 December – 21st Macroeconomics and Finance Conference"><strong><em>21st Macroeconomics and Finance Conference</em></strong></a> (December, tentative programme)<span class="sep"></span><a href="https://docs.google.com/document/d/1aW5WXcdHmO6554ScB9FWJtvH9GxWu1Dm/preview" target="_blank" rel="noopener" title="Programme – IISER Bhopal PhD Colloquium"><strong><em>IISER Bhopal PhD Colloquium</em></strong></a> (November)<span class="sep"></span><a href="https://economics.uok.edu.in/Files/a5883c28-da92-4d58-b96c-9d147e6485c5/Event/PDF20ce6f35-b462-4ce5-b7f4-010132478942.pdf#page=4" target="_blank" rel="noopener" title="Programme – CECFEE Research and Policy Workshop"><strong><em>CECFEE Research and Policy Workshop</em></strong></a> (November)<span class="sep"></span><a href="https://www.adb.org/sites/default/files/event/1084846/files/adbi-sau-conference-agenda-06oct.pdf#page=5" target="_blank" rel="noopener" title="Programme – ADBI–SAU Conference on Climate Change and Resilience in South Asia"><strong><em>ADBI–SAU Conference on Climate Change and Resilience in South Asia</em></strong></a> (October)<span class="sep"></span><a href="https://www.iimb.ac.in/imrdc2025/schedule.php" target="_blank" rel="noopener" title="IIM Bangalore schedule, 17 January, session 3, paper 6 – IMR Doctoral Conference, IIM Bangalore"><strong><em>IMR Doctoral Conference, IIM Bangalore</em></strong></a> (January)</p></div>
+<div class="yrrow"><span class="when">2024</span><p><a href="https://www.ineteconomics.org/uploads/downloads/AGW-2024_booklet.pdf#page=24" target="_blank" rel="noopener" title="Workshop booklet, participant profile on PDF page 24 – Advanced Graduate Workshop on Poverty, Development and Globalization"><strong><em>Advanced Graduate Workshop on Poverty, Development and Globalization</em></strong></a> (July)<span class="sep"></span><a href="https://img1.wsimg.com/blobby/go/b251e189-7153-42ea-878e-924a75fe8094/Programme_Schedule_Conference_Print-087b9f8.pdf#page=4" target="_blank" rel="noopener" title="Programme – Economic Modelling Special Issue Conference, ISI Delhi"><strong><em>Economic Modelling Special Issue Conference, ISI Delhi</em></strong></a> (April)</p></div>
+<div class="yrrow"><span class="when">2023</span><p><a href="https://www.worldbank.org/en/events/2023/10/30/the-12th-south-asia-economic-policy-network-conference-on-green-growth-in-south-asia#3" target="_blank" rel="noopener" title="Programme – South Asia Economic Policy Network Conference on Green Growth"><strong><em>South Asia Economic Policy Network Conference on Green Growth</em></strong></a> (October) <a class="slides" href="https://thedocs.worldbank.org/en/doc/43cd656813be0d42958698b6f2699ada-0310022023/related/Naveen-Maiti-Climate-TFP-EME-final.pdf" target="_blank" rel="noopener" title="World Bank presentation (PDF)">Slides</a><span class="sep"></span><a href="http://cdedse.org/wp-content/uploads/2023/09/Annual-Report-2023.pdf#page=7" target="_blank" rel="noopener" title="CDE workshop report and sessions, PDF pages 7–8 – Workshop on Productivity Growth in India, CDE, Delhi School of Economics"><strong><em>Workshop on Productivity Growth in India, CDE, Delhi School of Economics</em></strong></a> (February)<span class="sep"></span><a href="https://s3.ahduni.edu.in/site/assets/files/13523/annual_economics_conference_january_5-7-_2023.pdf#page=9" target="_blank" rel="noopener" title="Programme – Annual Economics Conference, Ahmedabad University"><strong><em>Annual Economics Conference, Ahmedabad University</em></strong></a> (January)</p></div>
+<div class="yrrow"><span class="when">2022</span><p><a href="http://www.isid.ac.in/~epu/acegd2022/program.html#Session8f" target="_blank" rel="noopener" title="Programme – Annual Conference on Economic Growth and Development, ISI Delhi"><strong><em>Annual Conference on Economic Growth and Development, ISI Delhi</em></strong></a> (December, session chair)<span class="sep"></span><a href="https://drive.google.com/file/d/1gWWqfDgHnvCjtHHpTCzasu61OmbgrkiO/view?usp=sharing" target="_blank" rel="noopener" title="Programme – SERI Doctoral Conference"><strong><em>SERI Doctoral Conference</em></strong></a> (December)</p></div>
+<div class="yrrow"><span class="when">2021</span><p><a href="https://www.theigc.org/events/igc-isi-summer-school-development-economics-11th-14th-july-2021" target="_blank" rel="noopener" title="IGC course outline, 11–14 July – IGC–ISI Summer School in Development Economics"><strong><em>IGC–ISI Summer School in Development Economics</em></strong></a> (July)</p></div>
 </div>
+<h2>Seminars and Invited Talks</h2>
+<ul class="plain seminars">
+  <li><span><strong title="Institute for Studies in Industrial Development">ISID webinar</strong><span class="sep"></span><a href="https://isid.org.in/event/research-seminar-on-unlocking-the-impact-of-climate-change-on-industry-total-factor-productivity/" target="_blank" rel="noopener">Unlocking the Impact of Climate Change on Industry Total Factor Productivity</a> with <a href="http://econdse.org/dibyendu-maiti-about-page/" target="_blank" rel="noopener">Dibyendu Maiti</a><span class="sep"></span><a href="https://youtube.com/live/NSUMT0TWtOE" target="_blank" rel="noopener">Recording</a></span><span class="when">17 Nov 2023</span></li>
+  <li><span><strong>P.G.D.A.V. College, University of Delhi</strong><span class="sep"></span><a href="https://www.pgdavcollege.in/uploads/accreditation/criteria/cycle3/criteria3/22-23/3.1.3..pdf#page=85" target="_blank" rel="noopener">Macroeconomic Impact of Climate Change on Total Factor Productivity Using CS-ARDL Model</a></span><span class="when">Apr 2023</span></li>
+</ul>
+<h2>Discussant</h2>
+<ul class="plain discussions">
+  <li><span><strong><em>Conference on Frontier Areas of Economics</em></strong>, IISER Bhopal<span class="sep"></span><a href="https://sites.google.com/iiserb.ac.in/cfae/schedule" target="_blank" rel="noopener">Emission Trading, Financial Frictions, and Transition Risks</a> by Saurav Kumar</span><span class="when">15 Dec 2026</span></li>
+  <li><span><strong><em>Winter School</em></strong>, Delhi School of Economics<span class="sep"></span><a href="http://econdse.org/wp-content/uploads/WS2026_Conference_Schedule-updated.pdf#page=7" target="_blank" rel="noopener">Green Transition, Carbon &amp; Green Finance</a></span><span class="when">11 Dec 2026</span></li>
+  <li><span><strong><em>ADBI–SAU Conference on Climate Change and Resilience in South Asia</em></strong><span class="sep"></span><a href="https://www.adb.org/sites/default/files/event/1084846/files/adbi-sau-conference-agenda-06oct.pdf#page=5" target="_blank" rel="noopener">Can growth seal the renewable energy gap in India? A state-level study using spatial and panel threshold models</a> by Sheo Rama and Aviral Kumar Tiwari</span><span class="when">13 Oct 2025</span></li>
+</ul>
 <h2>Refereeing</h2>
 <p><em class="journal">Climatic Change</em> (1), <em class="journal">International Review of Economics and Finance</em> (1), <em class="journal">Economic Modelling</em> (4), <em class="journal">Economic Change and Restructuring</em> (1), <em class="journal">Humanities and Social Sciences Communications</em> (1), <em class="journal">Environmental Economics and Policy Studies</em> (2), <em class="journal">Journal of Quantitative Economics</em> (1), <em class="journal">Indian Economic Review</em> (7), <em class="journal">Ecology, Economy and Society – the INSEE Journal</em> (1), <em class="journal">Economics Bulletin</em> (1), <em class="journal">Foreign Trade Review</em> (1), <em class="journal">Indian Economic Journal</em> (1), <em class="journal">Global Social Challenges Journal</em> (1), CSEP Working Paper (1).</p>
 
@@ -68,12 +64,22 @@
   <li><span>Organising committee, two-day workshop on <em>Unequal Gains from Trade</em> (CDE–IDE)</span><span class="when">Sep 2022</span></li>
   <li><span>Student Seminar Coordinator, Delhi School of Economics</span><span class="when">2022–23</span></li>
 </ul>
-
+  </div>
 </main>
-</div>
 <footer>
-  <div>© 2026 Naveen Kumar · Department of Economics, Delhi School of Economics</div>
+  <div class="wrap end">
+    <div>© 2026 Naveen Kumar <span class="sep"></span> Department of Economics, Delhi School of Economics</div>
+    <div class="profiles">
+      <a href="http://econdse.org/econ-naveen/" target="_blank" rel="noopener">DSE Profile</a>
+      <a href="https://ideas.repec.org/f/pku719.html" target="_blank" rel="noopener">RePEc</a>
+      <a href="https://www.researchgate.net/profile/Naveen-Kumar-355" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.ideasforindia.in/profile/naveen3" target="_blank" rel="noopener">Ideas for India</a>
+      <a href="https://www.policyedge.in/author/naveen-kumar" target="_blank" rel="noopener">The Policy Edge</a>
+      <a href="https://www.thehindu.com/profile/author/naveen-kumar-29710/" target="_blank" rel="noopener">The Hindu</a>
+    </div>
+  </div>
 </footer>
+<script defer src="academic.js"></script>
 <script defer src="visitor-counter.js?v=7"></script>
 </body>
 </html>

@@ -52,15 +52,16 @@
 }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/lmsans10-regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="fonts/lmroman12-bold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=journals3">
+  <link rel="stylesheet" href="academic.css">
 </head>
-<body>
+<body class="index">
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="masthead-inner">
-    <a class="site-title" href="index.html">Naveen Kumar</a>
-    <nav>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Naveen Kumar</a>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" type="button" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg> Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
       <a href="research.html">Research</a>
       <a href="policy.html">Policy &amp; Media</a>
       <a href="education.html">Education</a>
@@ -69,46 +70,60 @@
     </nav>
   </div>
 </header>
-<div class="page">
-<aside class="sidebar">
-  <div class="avatar"><img src="images/profile.jpg" alt="Naveen Kumar" onerror="this.parentNode.textContent='NK'"></div>
-  <h3>Naveen Kumar</h3>
-  <p class="bio-line">Assistant Professor of Economics<br>Delhi School of Economics</p>
-  <ul>
-    <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Delhi, India</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:naveenkumar@econdse.org">Email</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg><a href="https://scholar.google.com/citations?user=dgh8XS4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.3 17.2H6.8V9.1h1.5zM7.55 8.1a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zM17.6 13.2c0 2.3-1.7 4-4.3 4H10.1V9.1h3.2c2.6 0 4.3 1.8 4.3 4.1zm-1.6 0c0-1.6-1-2.8-2.9-2.8h-1.5v5.5h1.5c1.9 0 2.9-1.2 2.9-2.7z"/></svg><a href="https://orcid.org/0000-0003-3712-0877" target="_blank" rel="noopener">ORCID</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm4.5 4v10h2v-4h1.2l2.3 4h2.3l-2.6-4.4A3 3 0 0 0 11 7zm2 2h1.5a1 1 0 0 1 0 2H9.5z"/></svg><a href="https://www.researchgate.net/profile/Naveen-Kumar-355" target="_blank" rel="noopener">ResearchGate</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.7V9.7h2.6zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1-.02-2.2-1.35-2.2s-1.55 1.05-1.55 2.13V18h-2.6V9.7h2.5v1.1h.04a2.7 2.7 0 0 1 2.45-1.35c2.6 0 3.1 1.72 3.1 3.95z"/></svg><a href="https://in.linkedin.com/in/dr-naveen-kumar-phd-39345023a" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg><a href="https://www.ideasforindia.in/profile/naveen3" target="_blank" rel="noopener">Ideas for India</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg><a href="https://www.policyedge.in/author/naveen-kumar" target="_blank" rel="noopener">The Policy Edge</a></li>
-    <li><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><a href="http://econdse.org/econ-naveen/" target="_blank" rel="noopener">DSE Profile</a></li>
-  </ul>
-</aside>
-<main class="content">
-<h1>About</h1>
-<p>I am an Assistant Professor in the Department of Economics at the Delhi School of Economics, University of Delhi.
-My research is in climate macroeconomics and environment and development economics. I study how rising temperatures
-and extreme weather affect productivity, growth, inequality and social progress, with a particular focus on India and
-other emerging economies.</p>
-<p><strong>Research interests:</strong> climate macroeconomics, environment and development economics, development
-economics, empirical macroeconomics.</p>
-
-<h2>Updates</h2>
-<ul class="updates">
-  <li><span class="date">Nov 2026</span><span>"<a href="https://doi.org/10.1016/j.eneco.2026.109660" target="_blank" rel="noopener">Beyond GDP: Quantifying heterogeneous impact of climate change on social progress</a>" published in <strong><em class="journal">Energy Economics</em></strong>.</span></li>
-  <li><span class="date">23 Jul 2026</span><span>Joined the Department of Economics, Delhi School of Economics, as <strong>Assistant Professor</strong>.</span></li>
-  <li><span class="date">Jun 2026</span><span><strong>Best Paper Award</strong>, CDE-IEDS International Conference.</span></li>
-  <li><span class="date">1 Apr 2026</span><span>Joined the Centre for Social and Economic Progress (CSEP), New Delhi, as <strong>Associate Fellow</strong>.</span></li>
-  <li><span class="date">2024</span><span><strong>Harsh Malhotra Prize</strong> for the Best Publication of the Year, CDE, Delhi School of Economics.</span></li>
-</ul>
-
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap intro">
+      <div class="portrait">
+        <img src="images/profile.jpg" alt="Naveen Kumar" width="615" height="700" fetchpriority="high">
+      </div>
+      <div class="bio">
+        <h1 id="name">Naveen Kumar</h1>
+        <p class="role">Assistant Professor of Economics</p>
+        <p class="school"><a href="http://econdse.org/econ-naveen/" target="_blank" rel="noopener">Delhi School of Economics</a>, University of Delhi</p>
+        <div class="summary">
+          <p>My research focuses on climate macroeconomics and the economics of environment and development.</p>
+          <p>I study how rising temperatures and extreme weather affect productivity, growth, inequality and social progress, with a focus on India and other emerging economies.</p>
+        </div>
+        <div class="actions">
+          <a class="primary" href="research.html">View research <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="policy.html">Policy &amp; Media <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="contact">
+        <a class="email" href="mailto:naveenkumar@econdse.org"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg> naveenkumar@econdse.org</a>
+        <div class="social">
+          <a href="https://scholar.google.com/citations?user=dgh8XS4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-3712-0877" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://in.linkedin.com/in/dr-naveen-kumar-phd-39345023a" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap highlights" aria-labelledby="news">
+    <h2 id="news">Updates</h2>
+    <ul class="updates">
+      <li><span class="date">Nov 2026</span><span>“<a href="https://doi.org/10.1016/j.eneco.2026.109660" target="_blank" rel="noopener">Beyond GDP: Quantifying heterogeneous impact of climate change on social progress</a>” was published in <strong><em class="journal">Energy Economics</em></strong>.</span></li>
+      <li><span class="date">23 Jul 2026</span><span>Joined the Department of Economics, Delhi School of Economics, as <strong>Assistant Professor</strong>.</span></li>
+      <li><span class="date">Jun 2026</span><span><strong><a href="http://www.cdedse.org/pdf/work370.pdf#page=2" target="_blank" rel="noopener">Best Paper Award</a></strong>, CDE–IEDS International Conference.</span></li>
+      <li><span class="date">1 Apr 2026</span><span>Joined the Centre for Social and Economic Progress (CSEP), New Delhi, as <strong>Associate Fellow</strong>.</span></li>
+      <li><span class="date">2024</span><span><strong><a href="http://cdedse.org/wp-content/uploads/2026/07/Annual_Report_2024-25.pdf#page=10" target="_blank" rel="noopener">Harsh Malhotra Prize</a></strong> for the Best Publication of the Year, CDE, Delhi School of Economics.</span></li>
+    </ul>
+  </section>
 </main>
-</div>
 <footer>
-  <div>© 2026 Naveen Kumar · Department of Economics, Delhi School of Economics</div>
+  <div class="wrap end">
+    <div>© 2026 Naveen Kumar <span class="sep"></span> Department of Economics, Delhi School of Economics</div>
+    <div class="profiles">
+      <a href="http://econdse.org/econ-naveen/" target="_blank" rel="noopener">DSE Profile</a>
+      <a href="https://ideas.repec.org/f/pku719.html" target="_blank" rel="noopener">RePEc</a>
+      <a href="https://www.researchgate.net/profile/Naveen-Kumar-355" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.ideasforindia.in/profile/naveen3" target="_blank" rel="noopener">Ideas for India</a>
+      <a href="https://www.policyedge.in/author/naveen-kumar" target="_blank" rel="noopener">The Policy Edge</a>
+      <a href="https://www.thehindu.com/profile/author/naveen-kumar-29710/" target="_blank" rel="noopener">The Hindu</a>
+    </div>
+  </div>
 </footer>
+<script defer src="academic.js"></script>
 <script defer src="visitor-counter.js?v=7"></script>
 </body>
 </html>
