@@ -136,12 +136,6 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
 .content * + h2 { margin-top: 1.35rem; }
 .research, .policy, .conferences { --width: 96rem; --gutter: max(3vw, (100% - var(--width))/2); }
 .research { --first-column: 4.15rem; }
-.publication-heading {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-  gap: .18rem 1rem; margin-bottom: .45rem;
-}
-.publication-heading h2 { margin-bottom: 0; }
-.scholar-profile { font: 1rem/1.45 var(--sans); }
 .yrrow { --first-column: 5.4rem; }
 .conferences .plain { --first-column: 7.1rem; }
 .entry, .plain li, .yrrow {
