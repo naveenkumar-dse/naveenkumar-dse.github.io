@@ -22,6 +22,23 @@
     }
   }
 
+  // Preserve the publisher link and initials if a cover cannot be loaded.
+  for (const image of document.querySelectorAll('.venue-home .cover')) {
+    const home = image.parentElement;
+    const show = () => home.classList.toggle('has-cover', image.naturalWidth > 0);
+    if (image.complete) show();
+    else image.addEventListener('load', show, { once: true });
+    const position = () => {
+      home.classList.remove('dismissed');
+      const box = home.getBoundingClientRect();
+      const margin = Math.min(110, innerHeight / 2);
+      const centre = Math.max(margin, Math.min(innerHeight - margin, box.top + box.height / 2));
+      home.style.setProperty('--cover-offset', (centre - box.top) + 'px');
+    };
+    home.addEventListener('mouseenter', position);
+    home.addEventListener('focus', position);
+  }
+
   const menu = document.querySelector('.menu');
   const nav = document.getElementById(menu.getAttribute('aria-controls'));
   const mobile = matchMedia('(max-width: 56rem)');
@@ -34,6 +51,9 @@
   mobile.addEventListener('change', () => showMenu(false));
   menu.addEventListener('click', () => showMenu(nav.hidden));
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      document.querySelectorAll('.venue-home:is(:hover, :focus-visible)').forEach(link => link.classList.add('dismissed'));
+    }
     if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
       showMenu(false);
       menu.focus();
