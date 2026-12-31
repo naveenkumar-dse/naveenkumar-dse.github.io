@@ -169,6 +169,16 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
   column-gap: .95rem;
 }
 .research .entry .year { padding-top: 0; }
+.research .publication {
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center; padding-block: .55rem;
+}
+.publication-details {
+  grid-column: 1; display: grid; grid-template-columns: var(--first-column) minmax(0,1fr);
+  align-items: baseline; column-gap: .95rem;
+}
+.publication-details > .info, .publication-details > .meta { grid-column: 2; }
+.publication > .panel { grid-column: 1 / -1; margin-left: calc(var(--first-column) + .95rem); }
 .research .info {
   display: flex;
   flex-wrap: wrap;
@@ -197,19 +207,21 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
 .meta a, .tog { white-space: nowrap; }
 .meta a, .tog { font-weight: bold; }
 .publication-links {
-  margin-left: auto; display: inline-flex; align-items: center; align-self: center;
-  gap: .8rem; flex: none; margin-block: -.05rem -.3rem;
+  display: flex; align-items: center; align-self: stretch;
+  min-height: clamp(5.3rem, 7.2vw, 7.25rem); gap: clamp(.7rem, 1.25vw, 1.35rem);
 }
-.research .meta .publication-links a {
-  display: inline-flex; align-items: center; min-height: 1.625rem; padding: 0;
+.research .publication-links a {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0;
+  font: 700 1rem/1.4 var(--sans); white-space: nowrap;
 }
 .publication-links img { display: block; }
 .venue-home {
-  position: relative; justify-content: center; width: 2.2rem; height: 2.8rem;
+  position: relative; justify-content: center; align-self: stretch;
+  width: clamp(5.1rem, 6.45vw, 6.5rem);
 }
 .cover-label {
-  display: grid; place-items: center; width: 100%; height: 100%;
-  font: 700 .64rem/1.1 var(--serif); color: var(--navy);
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 1.15rem/1.1 var(--serif); color: var(--navy);
   border: 1px solid var(--rule-strong); background: var(--soft);
 }
 .venue-home .cover {
@@ -227,11 +239,11 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
     box-shadow: 0 0 0 3px white, 0 0 0 4px #132c4724, 0 6px 20px #11284630;
   }
 }
-.research .meta .scholar-paper {
+.research .scholar-paper {
   gap: .31rem; min-width: 2.75rem;
   font-variant-numeric: tabular-nums; color: var(--navy-2); line-height: 1.4;
 }
-.research .meta .scholar-paper:hover { color: var(--link); }
+.research .scholar-paper:hover { color: var(--link); }
 @media (min-width: 47.01rem) and (max-width: 63rem) {
   .research .meta { column-gap: .68rem; }
 }
@@ -290,10 +302,10 @@ footer [data-visitor-count] { text-align: center; }
 
   .profiles { justify-content: flex-start; }
 }
-@media (min-width: 47.01rem) and (max-width: 51rem) {
-  .research .entry { grid-template-columns: 3rem minmax(0,1fr); }
-  .research .meta { column-gap: .5rem; }
-  .research .publication-links { gap: .3rem; }
+@media (min-width: 47.01rem) and (max-width: 55rem) {
+  .publication-details { display: block; }
+  .publication > .panel { margin-left: 0; }
+  .research .meta { column-gap: .5rem; font-size: .98rem; }
 }
 @media (max-width: 47rem) {
   :root { --gutter: 1.25rem; }
@@ -326,11 +338,20 @@ footer [data-visitor-count] { text-align: center; }
   .policy .byline { display: block; margin-top: .15rem; }
   .policy .byline::before { content: none; }
   .research .meta { gap: .1rem .7rem; }
-  .research .entry { position: relative; }
-  .research .entry .year { min-height: 2.25rem; }
-  .research .meta .publication-links { position: absolute; top: .5rem; right: 0; margin: 0; }
-  .research .meta .publication-links a { min-height: 2rem; }
-  .research .meta .venue-home { width: 2rem; height: 2.3rem; }
+  .research .publication { padding-block: .85rem; align-items: start; column-gap: .8rem; }
+  .publication-details { display: contents; }
+  .publication-details > .info { grid-column: 1; grid-row: 2; }
+  .publication-details > .meta { grid-column: 1 / -1; grid-row: 3; }
+  .publication > .panel { margin-left: 0; }
+  .research .publication-links {
+    grid-column: 2; grid-row: 1 / span 2; flex-direction: column;
+    justify-content: center; gap: .3rem; min-height: 0;
+  }
+  .publication-links .venue-home {
+    flex: 1; width: clamp(4.4rem, 21vw, 5.75rem);
+    min-height: 5.5rem; max-height: clamp(6rem, 30vw, 8.5rem);
+  }
+  .research .scholar-paper { justify-content: center; min-width: 100%; }
   .research .tog { gap: .35rem; }
   .meta a, .tog { padding-block: .24rem; }
   .panel { padding: .85rem; }
