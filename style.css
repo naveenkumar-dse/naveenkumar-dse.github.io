@@ -382,7 +382,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .entry .title .byline .venue { font-style: italic; }
 .entry .title .byline .venue em { font-style: italic; font-weight: 600; color: var(--heading); }
 .content em.journal,
-.entry .title .byline .venue em.journal { color: #103d82; }
+.entry .title .byline .venue em.journal { color: var(--navy); }
 
 /* Compact rows on other pages */
 .content .sep::before { content: "\00B7"; color: var(--muted); margin: 0 8px; font-style: normal; }
