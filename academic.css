@@ -143,7 +143,7 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
 .content { padding: 1.3rem 0 1.65rem; }
 .content h2 { margin-bottom: .45rem; }
 .content * + h2 { margin-top: 1.35rem; }
-.research, .policy, .conferences { --width: 96rem; --gutter: max(3vw, (100% - var(--width))/2); }
+.research, .policy, .conferences, .education { --width: 96rem; --gutter: max(3vw, (100% - var(--width))/2); }
 .research { --first-column: 4.8rem; }
 .yrrow { --first-column: 5.4rem; }
 .conferences .plain { --first-column: 7.1rem; }
@@ -216,9 +216,14 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
 .links { display: contents; }
 .meta a, .tog { white-space: nowrap; }
 .meta a, .tog { font-weight: bold; }
+.research, .education {
+  --cover-width: clamp(5.1rem, 6.45vw, 6.5rem);
+  --cover-gap: clamp(.7rem, 1.25vw, 1.35rem);
+  --citation-width: 2.75rem;
+}
 .publication-links {
   display: flex; align-items: center; align-self: stretch;
-  min-height: clamp(5.3rem, 7.2vw, 7.25rem); gap: clamp(.7rem, 1.25vw, 1.35rem);
+  min-height: clamp(5.3rem, 7.2vw, 7.25rem); gap: var(--cover-gap);
 }
 .research .publication-links a {
   display: inline-flex; align-items: center; min-height: 2rem; padding: 0;
@@ -227,7 +232,7 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
 .publication-links img { display: block; }
 .venue-home {
   position: relative; justify-content: center; align-self: stretch;
-  width: clamp(5.1rem, 6.45vw, 6.5rem);
+  width: var(--cover-width);
 }
 .cover-label {
   position: absolute; inset: 0; display: grid; place-items: center;
@@ -250,12 +255,12 @@ nav a[aria-current], nav a:hover, .menu:hover { color: white; border-color: var(
   }
 }
 .research .scholar-paper {
-  gap: .31rem; min-width: 2.75rem;
+  gap: .31rem; min-width: var(--citation-width);
   font-variant-numeric: tabular-nums; color: var(--navy-2); line-height: 1.4;
 }
 .research .scholar-paper:hover { color: var(--link); }
 @media (min-width: 47.01rem) {
-  .publication-links .venue-home:only-child { margin-right: calc(2.75rem + clamp(.7rem, 1.25vw, 1.35rem)); }
+  .publication-links .venue-home:only-child { margin-right: calc(var(--citation-width) + var(--cover-gap)); }
 }
 @media (min-width: 47.01rem) and (max-width: 63rem) {
   .research .meta { column-gap: .68rem; }
@@ -363,8 +368,9 @@ footer [data-visitor-count] { text-align: center; }
     grid-column: 2; grid-row: 1 / span 2; flex-direction: column;
     justify-content: center; gap: .3rem; min-height: 0;
   }
+  .research, .education { --cover-width: clamp(4.4rem, 21vw, 5.75rem); }
   .publication-links .venue-home {
-    flex: 1; width: clamp(4.4rem, 21vw, 5.75rem);
+    flex: 1;
     min-height: 5.5rem; max-height: clamp(6rem, 30vw, 8.5rem);
   }
   .research .scholar-paper { justify-content: center; min-width: 100%; }
@@ -374,7 +380,7 @@ footer [data-visitor-count] { text-align: center; }
   .reports li { grid-template-columns: minmax(0, 1fr); }
   .reports .country-links { row-gap: .28rem; }
   h3 { font-size: 1.085rem; }
-  .research, .policy, .conferences { --gutter: clamp(1rem,5vw,1.4rem); }
+  .research, .policy, .conferences, .education { --gutter: clamp(1rem,5vw,1.4rem); }
   .research .info { row-gap: .28rem; }
   .research h3 { font-size: 1.15rem; }
   .research .byline .venue { display: inline-block; max-width: 100%; text-wrap: pretty; }
@@ -411,7 +417,9 @@ footer [data-visitor-count] { text-align: center; }
 .institutions .when { padding: 0; }
 .institutions .venue-home {
   grid-column: 3; grid-row: 1; align-self: center; display: grid;
-  width: clamp(7.5rem, 11.5vw, 9.5rem); aspect-ratio: 2;
+  /* Keep landscape images centred on the journal covers above the mobile breakpoint. */
+  width: calc(var(--cover-width) + 2 * var(--citation-width));
+  margin-right: var(--cover-gap); aspect-ratio: 2;
 }
 .institutions .cover { width: 100%; height: 100%; object-fit: cover; }
 .institutions .hathua { filter: brightness(1.48); }
@@ -421,12 +429,14 @@ footer [data-visitor-count] { text-align: center; }
   }
 }
 @media (max-width: 47rem) {
-  .institutions li { display: flow-root; }
-  .institutions .venue-home {
-    float: right; width: clamp(5.75rem, 27vw, 8.25rem); aspect-ratio: 3 / 2;
-    margin: .1rem 0 .25rem .85rem;
+  .institutions li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: .8rem;
   }
-  .institutions .when { display: block; }
+  .institutions .venue-home {
+    grid-column: 2; grid-row: 1 / span 2;
+    width: var(--cover-width); margin-right: 0; aspect-ratio: 5 / 4;
+  }
 }
 @media print {
   .institutions .venue-home { display: none; }
