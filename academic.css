@@ -402,3 +402,34 @@ footer [data-visitor-count] { text-align: center; }
   .banner,.hero,.bio,.summary,.role,.school,.email,.social,h1 { color: var(--text); background: white; margin: 0; padding: 0; }
   .entry, .plain li { break-inside: avoid; }
 }
+
+/* Institutional photographs on the Education page */
+.institutions li {
+  grid-template-columns: var(--first-column) minmax(0, 1fr) auto;
+  align-items: center; text-wrap: pretty;
+}
+.institutions .when { padding: 0; }
+.institutions .venue-home {
+  grid-column: 3; grid-row: 1; align-self: center; display: grid;
+  width: clamp(7.5rem, 11.5vw, 9.5rem); aspect-ratio: 2;
+}
+.institutions .cover { width: 100%; height: 100%; object-fit: cover; }
+.institutions .auditorium { object-position: center 20%; }
+.institutions .hathua { filter: brightness(1.48); }
+@media (hover: hover) and (pointer: fine) {
+  .institutions .venue-home.has-cover:is(:hover, :focus-visible):not(.dismissed) .cover {
+    width: min(21rem, 80vw); height: auto; max-width: none; max-height: 12rem;
+  }
+}
+@media (max-width: 47rem) {
+  .institutions li { display: flow-root; }
+  .institutions .venue-home {
+    float: right; width: clamp(5.75rem, 27vw, 8.25rem); aspect-ratio: 3 / 2;
+    margin: .1rem 0 .25rem .85rem;
+  }
+  .institutions .when { display: block; }
+}
+@media print {
+  .institutions .venue-home { display: none; }
+  .institutions li { grid-template-columns: var(--first-column) minmax(0, 1fr); }
+}
